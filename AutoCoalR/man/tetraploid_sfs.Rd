@@ -6,6 +6,20 @@
 \usage{
 tetraploid_sfs(samplesize, numpedigrees, numloci, max2lines, s, alpha)
 }
+\arguments{
+\item{samplesize}{Sample size (n), or the number of autotetraploid individual to sample from the population (N).
+Here we assume N, or population size, has gone to inifinity.}
+
+\item{numpedigrees}{Number of pedigrees to generate.}
+
+\item{numloci}{Number of gene genealogies to generate given each pedigree.}
+
+\item{s}{Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.}
+
+\item{alpha}{Probability of double reduction.  Value may range from 0 to 1.}
+
+\item{max2line}{Assumed number of 2-line branches at top of tree. In our manuscript, this is the r value.}
+}
 \value{
 \if{html}{\out{<div class="sourceCode">}}\preformatted{List of values, including: samplesize, numpedigrees, numloci, max2lines, s, alpha, SFSs: Conditional SFS for each pedigree, and margSFS.
 }\if{html}{\out{</div>}}
@@ -13,12 +27,6 @@ tetraploid_sfs(samplesize, numpedigrees, numloci, max2lines, s, alpha)
 \description{
 Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
 population of tetraploids with mixed mating (outcrossing and selfing) and double reduction.
-@param samplesize Sample size, i.e. number of autotetraploid individual.
-@param numpedigrees Number of pedigrees to generate.
-@param numloci Number of gene genealogies to generate given each pedigree.
-@param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this is the r value.
-@param s Probability an individual is produced by self-fertilization. Value may range from 0 to 1.
-@param alpha Probability of double reduction.  Value may range from 0 to 1.
 }
 \examples{
 out <- tetraploid_sfs(samplesize = 10,
