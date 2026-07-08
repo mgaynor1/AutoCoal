@@ -1,5 +1,5 @@
 ---
-title: "Site Frequency Spectrum Introduction"
+title: "SFSIntro"
 output: rmarkdown::html_vignette
 description: >
   Learn more about generating and intrepreting site frequency spectrums (SFS).
@@ -11,6 +11,8 @@ resource_files:
   - ../data/out.rds
 
 ---
+
+# Site Frequency Spectrum Introduction
 
 Here we recreate Figure 5 from the manuscript using the `tetraploid_sfs()` function. 
 

@@ -1,5 +1,5 @@
 ---
-title: "Probability of Identity by Descent"
+title: "ProbofIBD"
 output: rmarkdown::html_vignette
 description: >
   Learn more about the five probabilities of IBD
@@ -8,6 +8,7 @@ vignette: >
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+# Probability of Identity by Descent
 
 ## Introduction
 
