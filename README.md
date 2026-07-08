@@ -26,7 +26,8 @@ gcc Coalescence/tetraploid2loci.c -o Coalescence/tetraploid_2loci
 
 This is compiled C code that can be used to simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a population of tetraploids with mixed mating (outcrossing and selfing) and double reduction. 
 
-Parameters:       
+#### Parameters: 
+      
 	- samplesize: Number of autotetraploid inidividuals to simulate.     
 	- numpedigrees: Number of pedigrees to simulate. One conditional SFS will be simulated for each pedigree.      
 	- numloci:  Number of gene genealogies to generate given each pedigree.      
@@ -35,14 +36,15 @@ Parameters:
 	- alpha: Probability of double reduction.      
 	- outfile: where to store the output.      
 	
-Usage in bash:
+#### Usage in bash:
 
 ```{bash}
 ## ./tetraploidsfs samplesize numpedigrees numloci max2lines s alpha outfile.txt
 ./tetraploidsfs 100 10 1000 4 0.5 0.01 simulationout.txt
 ```
 
-Returns:     
+#### Returns:     
+
 	- samplesize     
 	- numpedigrees     
 	- numloci     
@@ -56,7 +58,8 @@ Returns:
 ### tetraploid2loci       
 This is compiled C code that can be used to simulate two unlinked loci.      
 
-Parameters:     
+#### Parameters:     
+
 	- numpedigrees: Number of pedigrees to simulate.       
 	- max2lines: Assumed number of 2-line branches at top of tree. In the manuscript, we refer to this value as k.      
 	- s: Selfing rate or the probability an individual is produced by self-fertilization.      
@@ -66,7 +69,7 @@ Parameters:
 	- pb: Frequency of reference allele at locus B.     
 	- outfilename: Prefix for three output files.       
 	
-Usage in bash:     
+#### Usage in bash:     
 
 ```{bash}
 ## ./tetraploid2loci numpedigrees max2lines s alphaA alphaB pa pb outfilename.txt
@@ -74,7 +77,7 @@ Usage in bash:
 ```
 
 
-Returns:      
+#### Returns:      
 1. outfilenameA     
 	- meanDsA         
 	
