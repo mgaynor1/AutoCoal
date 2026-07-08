@@ -16,7 +16,7 @@ Associated code to Gaynor, Conover, and Wakeley
 
 ## Coalescence
 
-All C files need to be compiled for use. The extact commands to compile depends on your operating system. 
+All C files need to be compiled for use. The exact commands to compile depends on your operating system. 
 
 For macOS, I did the following:
 
@@ -103,5 +103,9 @@ Coalescence/tetraploid2loci 1 4 0.5 0 0.01 0.5 0.5 outfilename
 	
 ## AutoCoalR     
 
+```{bash}
+install.packages("remotes")
+remotes::install_github("mgaynor1/AutoCoal", subdir = "AutoCoalR")
+```
 
 ## SLiM     

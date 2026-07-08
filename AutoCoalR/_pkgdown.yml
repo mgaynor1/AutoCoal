@@ -1,0 +1,31 @@
+url: http://mlgaynor.com/AutoCoal/
+template:
+  bootstrap: 5
+  light-switch: yes
+reference:
+- title: Simulating SFS
+  desc: |
+    Simulate site frequency spectrum.
+  contents:
+  - tetraploid_sfs
+- title: Helper functions
+  desc: |
+    Functions used in the simulating the SFS.
+  contents:
+  - IBDprobCalc
+  - BennettF
+articles:
+- title: AutoCoal
+  navbar: ~
+  contents:
+  - ProbofIBD
+  - SFSIntro
+navbar:
+  structure:
+    left:
+    - reference
+    - articles
+    right:
+    - search
+    - github
+    - lightswitch
