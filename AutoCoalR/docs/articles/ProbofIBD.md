@@ -1,6 +1,8 @@
-# Probability of Identity by Descent
+# ProbofIBD
 
-## Introduction
+## Probability of Identity by Descent
+
+### Introduction
 
 There are five absorbing states and patterns of identity by descent for
 the four copies at a locus for an autopolyploid individual. These states
@@ -19,7 +21,7 @@ Here we are going to use
 to calculate the probability of IBD with different alpha values
 (probability of double reduction) and different selfing rates (s).
 
-## Calculate the Probability of IBD
+### Calculate the Probability of IBD
 
 ``` r
 ## When alpha = 0 and s ranges from 0.1 to 1
@@ -45,7 +47,7 @@ p3$s <- s
 p3$V6 <- 1-p3$V1 - p3$V2 - p3$V3 - p3$V4  - p3$V5
 ```
 
-## Plot the probabilities of IBD
+### Plot the probabilities of IBD
 
 ``` r
 p1 <- ggplot(p2)+
@@ -90,7 +92,7 @@ p2 <- ggplot(p3) +
       theme(title = element_text(size = 8))
 ```
 
-## Inspect the probabilities of IBD
+### Inspect the probabilities of IBD
 
 ``` r
 ggpubr::ggarrange(p1, p2, common.legend = TRUE)

@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   pkgdown:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
 
     steps:
       - uses: actions/checkout@v4
@@ -24,11 +24,6 @@ jobs:
         with:
           working-directory: AutoCoalR
           extra-packages: any::pkgdown
-
-      - name: Build pkgdown site
-        shell: Rscript {0}
-        run: |
-          pkgdown::build_site(pkg = "AutoCoalR")
 
       - name: Deploy to GitHub Pages
         if: github.event_name != 'pull_request'

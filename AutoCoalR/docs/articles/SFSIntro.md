@@ -1,10 +1,12 @@
-# Site Frequency Spectrum Introduction
+# SFSIntro
+
+## Site Frequency Spectrum Introduction
 
 Here we recreate Figure 5 from the manuscript using the
 [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
 function.
 
-## Generate the SFS
+### Generate the SFS
 
 ``` r
 outA <- tetraploid_sfs(samplesize = 5, # n = 5
@@ -15,7 +17,7 @@ outA <- tetraploid_sfs(samplesize = 5, # n = 5
                       alpha = 1/6)
 ```
 
-## Plot the SFS
+### Plot the SFS
 
 ``` r
 ## Step 1: Format to plot
@@ -63,9 +65,9 @@ plotA
 
 ![](SFSIntro_files/figure-html/unnamed-chunk-3-1.png)
 
-## Repeat for Additional Parameters
+### Repeat for Additional Parameters
 
-### Generate the SFS
+#### Generate the SFS
 
 ``` r
 outB <- tetraploid_sfs(samplesize = 5,
@@ -100,7 +102,7 @@ outF <- tetraploid_sfs(samplesize = 100,
                       alpha = 1/6 )
 ```
 
-### Format the SFS
+#### Format the SFS
 
 ``` r
 ## Step 1: Format to plot
@@ -120,7 +122,7 @@ expectedSFSF <- as.data.frame(do.call(cbind, outF$SFSs))
 marginalSFSF <- as.data.frame(outF$margSFS)
 ```
 
-### Plot the SFS
+#### Plot the SFS
 
 ``` r
 ## Step 2: Plot
@@ -306,7 +308,7 @@ plotF <- ggplot() +
                              x = Inf, y = Inf))
 ```
 
-## Plot All SFS
+### Plot All SFS
 
 ``` r
 ggpubr::ggarrange(plotA,plotB, plotC, plotD, plotE, plotF, 
