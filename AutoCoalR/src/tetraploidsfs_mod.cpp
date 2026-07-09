@@ -126,6 +126,7 @@ Rcpp::List tree_to_R(const Tree& tr) {
 //  @param numlineages An integer indicating the number of lineages.
 // @examples
 // king_tree <- make_kingman_tree(numlineages = 5)
+// [[Rcpp::export]]
 Rcpp::List make_kingman_tree(int numlineages) {
   Tree tr = InitializeTreeIdx(numlineages);
   Tree king = MakeKingmanTree(numlineages, tr);
@@ -690,7 +691,7 @@ arma::vec WriteMargSFSs(int samplesize,
   }
   sitefreqprops.shed_row(0);
   sitefreqprops = trimTrailingZeros(sitefreqprops);
-  return sitefreqprops;
+  return  sitefreqprops;
 }
 
 
@@ -741,7 +742,7 @@ Rcpp::List tetraploid_sfs(int samplesize,
              Rcpp::Named("selfing") = s,
              Rcpp::Named("alpha") = alpha,
              Rcpp::Named("SFSs") = SFSsout,
-             Rcpp::Named("margSFS") =margSFS);
+             Rcpp::Named("margSFS") = margSFS);
 }
 
 

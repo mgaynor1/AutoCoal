@@ -25,6 +25,8 @@ Functions used in the simulating the SFS.
   : Identity by Decent Probability Calculation
 - [`BennettF()`](http://mlgaynor.com/AutoCoal/reference/BennettF.md) :
   Bennett's F Calculation
+- [`plotSFS()`](http://mlgaynor.com/AutoCoal/reference/plotSFS.md) :
+  Plot Site Frequency Spectrum
 
 # Articles
 

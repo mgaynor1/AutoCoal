@@ -2,6 +2,8 @@ url: http://mlgaynor.com/AutoCoal/
 template:
   bootstrap: 5
   light-switch: yes
+  params:
+     ganalytics: G-YEKNS4WT5L
 reference:
 - title: Simulating SFS
   desc: |
@@ -14,6 +16,7 @@ reference:
   contents:
   - IBDprobCalc
   - BennettF
+  - plotSFS
 articles:
 - title: AutoCoal
   navbar: ~
