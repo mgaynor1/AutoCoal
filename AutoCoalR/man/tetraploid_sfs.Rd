@@ -12,7 +12,7 @@ Here we assume N, or population size, has gone to inifinity.}
 
 \item{numpedigrees}{Number of pedigrees to generate.}
 
-\item{numloci}{Number of gene genealogies to generate given each pedigree.}
+\item{numloci}{Number of gene genealogies to generate given each pedigree. Each individual has four alleles at each locus.}
 
 \item{s}{Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.}
 
@@ -26,7 +26,8 @@ Here we assume N, or population size, has gone to inifinity.}
 }
 \description{
 Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
-population of tetraploids with mixed mating (outcrossing and selfing) and double reduction.
+population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+Generations are non-overlapping and mixed-mating follows a Wright-Fisher model.
 }
 \examples{
 out <- tetraploid_sfs(samplesize = 10,

@@ -37,5 +37,5 @@ out <- tetraploid_sfs(samplesize = 10,
 #> Starting now.
 #> Elapsed (seconds): 0 s
 plotSFS(out)
-
+#> Error in theme(text = element_text(size = 8)): could not find function "theme"
 ```

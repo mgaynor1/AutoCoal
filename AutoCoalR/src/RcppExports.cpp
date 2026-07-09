@@ -11,17 +11,6 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
-// make_kingman_tree
-Rcpp::List make_kingman_tree(int numlineages);
-RcppExport SEXP _AutoCoalR_make_kingman_tree(SEXP numlineagesSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type numlineages(numlineagesSEXP);
-    rcpp_result_gen = Rcpp::wrap(make_kingman_tree(numlineages));
-    return rcpp_result_gen;
-END_RCPP
-}
 // IBDprobCalc
 arma::vec IBDprobCalc(double s, double a);
 RcppExport SEXP _AutoCoalR_IBDprobCalc(SEXP sSEXP, SEXP aSEXP) {
@@ -64,7 +53,6 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_AutoCoalR_make_kingman_tree", (DL_FUNC) &_AutoCoalR_make_kingman_tree, 1},
     {"_AutoCoalR_IBDprobCalc", (DL_FUNC) &_AutoCoalR_IBDprobCalc, 2},
     {"_AutoCoalR_BennettF", (DL_FUNC) &_AutoCoalR_BennettF, 2},
     {"_AutoCoalR_tetraploid_sfs", (DL_FUNC) &_AutoCoalR_tetraploid_sfs, 6},

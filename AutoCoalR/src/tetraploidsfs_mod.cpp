@@ -28,15 +28,13 @@ double exponentialdev(void){
   return(-log(1.0 - drand48()));
 }
 
-
-
 /* Trees Start here */
 /* Tree structure */
  struct Tree{
-   arma::vec id;        // 0 … 2*n‑2
+   arma::vec id;        // 0 to numlineages
    arma::vec numtips;   // number of tips subtended
    arma::vec time;      // coalescent time
-   arma::vec anc;    // ancestor index (-1 = root)
+   arma::vec anc;      // ancestor index (-1 = root)
    int root = -1;
 };
 
@@ -126,7 +124,6 @@ Rcpp::List tree_to_R(const Tree& tr) {
 //  @param numlineages An integer indicating the number of lineages.
 // @examples
 // king_tree <- make_kingman_tree(numlineages = 5)
-// [[Rcpp::export]]
 Rcpp::List make_kingman_tree(int numlineages) {
   Tree tr = InitializeTreeIdx(numlineages);
   Tree king = MakeKingmanTree(numlineages, tr);
@@ -135,6 +132,7 @@ Rcpp::List make_kingman_tree(int numlineages) {
 }
 
 /* CountSiteFreqLengths_idx */
+/* This SFS is the number of tips */
 arma::vec CountSiteFreqLengths(int numseqs, const Tree& intree) {
    arma::vec sitefreqlengths(numseqs, arma::fill::zeros); // 0..numseqs-1, with 0 unused
    int root = intree.root;
@@ -698,11 +696,12 @@ arma::vec WriteMargSFSs(int samplesize,
 
 //' @title Tetraploid Coalescence Simulation
 //' @description Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
-//' population of tetraploids with mixed mating (outcrossing and selfing) and double reduction.
+//' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+//' Generations are non-overlapping and mixed-mating follows a Wright-Fisher model.
 //' @param samplesize Sample size (n), or the number of autotetraploid individual to sample from the population (N).
 //' Here we assume N, or population size, has gone to inifinity.
 //' @param numpedigrees Number of pedigrees to generate.
-//' @param numloci Number of gene genealogies to generate given each pedigree.
+//' @param numloci Number of gene genealogies to generate given each pedigree. Each individual has four alleles at each locus.
 //' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this is the r value.
 //' @param s Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.
 //' @param alpha Probability of double reduction.  Value may range from 0 to 1.

@@ -1,8 +1,10 @@
 # Tetraploid Coalescence Simulation
 
 Simulate backwards-in-time conditional and marginal site frequency
-spectrums (SFS) for a population of tetraploids with mixed mating
-(outcrossing and selfing) and double reduction.
+spectrums (SFS) for a population of tetraploids with tetrasomic
+inheritance, mixed mating (outcrossing and selfing), and double
+reduction. Generations are non-overlapping and mixed-mating follows a
+Wright-Fisher model.
 
 ## Usage
 
@@ -24,7 +26,8 @@ tetraploid_sfs(samplesize, numpedigrees, numloci, max2lines, s, alpha)
 
 - numloci:
 
-  Number of gene genealogies to generate given each pedigree.
+  Number of gene genealogies to generate given each pedigree. Each
+  individual has four alleles at each locus.
 
 - s:
 

@@ -1,10 +1,10 @@
 ---
-title: "SFSIntro"
+title: "Introduction2SFS"
 output: rmarkdown::html_vignette
 description: >
   Learn more about generating and intrepreting site frequency spectrums (SFS).
 vignette: >
-  %\VignetteIndexEntry{SFSIntro}
+  %\VignetteIndexEntry{Introduction2SFS}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 resource_files:
@@ -77,7 +77,8 @@ plotA <- ggplot() +
                             breaks = c(0, 0.1, 0.2, 0.3))  +
          geom_text(mapping=aes(hjust = 1.25, vjust = 1.25, 
                              label = paste0("s = 0.1\n", "\u03b1"," = 1/6"),
-                             x = Inf, y = Inf))
+                             x = Inf, y = Inf)) +
+              theme(text = element_text(size = 8))
 plotA
 ```
 

@@ -63,11 +63,12 @@ plotSFS <- function(out, nset = NA){
               ggplot2::scale_x_continuous(limits = c(1, xmax),
                                  breaks = c(pretty(1:xmax, n = 5), xmax)) +
               ggplot2::scale_y_continuous(limits = c(0, m_p),
-                                 breaks = pretty(0:m_p, n = 0.1)) +
+                                 breaks = pretty(0:m_p, n = 5)) +
               ggplot2::scale_color_discrete(name = "Pedigree") +
               ggplot2::geom_text(mapping = ggplot2::aes(x = Inf, y = Inf,
                                       label = paste0("s = ",  out$selfing, "\n\u03b1 = ",round(out$alpha, digits = 2)),
-                        hjust = 1.25, vjust = 1.25))
+                        hjust = 1.25, vjust = 1.25)) +
+              theme(text = element_text(size = 8))
 
     return(plotA)
 }

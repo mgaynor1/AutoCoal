@@ -21,8 +21,8 @@ articles:
 - title: AutoCoal
   navbar: ~
   contents:
-  - ProbofIBD
-  - SFSIntro
+  - IdentityByDecent
+  - Introduction2SFS
 navbar:
   structure:
     left:

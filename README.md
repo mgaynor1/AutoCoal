@@ -1,5 +1,4 @@
 # AutoCoal
-Associated code to Gaynor, Conover, and Wakeley
 
 ## Table of Contents
 
@@ -13,6 +12,13 @@ Associated code to Gaynor, Conover, and Wakeley
   
 
 ## Overview 
+This repository contains code related to Gaynor, Conover, and Wakeley. 
+
+The main goal of this project was to extend [Arnold et al. (2012)](https://doi.org/10.1534/genetics.112.140582) to be conditional on the population pedigree. 
+
+
+
+Code in this repository includes C, C++, R, python, and SLiM.
 
 ## Coalescence
 
@@ -35,7 +41,7 @@ This is compiled C code that can be used to simulate backwards-in-time condition
 - **samplesize**: Number of autotetraploid inidividuals to simulate.     
 - **numpedigrees**: Number of pedigrees to simulate. One conditional SFS will be simulated for each pedigree.      
 - **numloci**:  Number of gene genealogies to generate given each pedigree.      
-- **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, we refer to this value as k.      
+- **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, we refer to this value as r.      
 - **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
 - **alpha**: Probability of double reduction.      
 - **outfile**: where to store the output.      
