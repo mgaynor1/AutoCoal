@@ -2,11 +2,11 @@
 
 ### AutoCoal
 
-- [ProbofIBD](http://mlgaynor.com/AutoCoal/articles/ProbofIBD.md):
+- [IdentityByDecent](http://mlgaynor.com/AutoCoal/articles/IdentityByDecent.md):
 
   Learn more about the five probabilities of IBD
 
-- [SFSIntro](http://mlgaynor.com/AutoCoal/articles/SFSIntro.md):
+- [Introduction2SFS](http://mlgaynor.com/AutoCoal/articles/Introduction2SFS.md):
 
   Learn more about generating and intrepreting site frequency spectrums
   (SFS).
