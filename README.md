@@ -14,10 +14,6 @@
 ## Overview 
 This repository contains code related to Gaynor, Conover, and Wakeley. 
 
-The main goal of this project was to extend [Arnold et al. (2012)](https://doi.org/10.1534/genetics.112.140582) to be conditional on the population pedigree. 
-
-
-
 Code in this repository includes C, C++, R, python, and SLiM.
 
 ## Coalescence
@@ -34,13 +30,25 @@ gcc Coalescence/tetraploid2loci.c -o Coalescence/tetraploid_2loci
 
 ### tetraploidsfs
 
-This is compiled C code that can be used to simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a population of tetraploids with mixed mating (outcrossing and selfing) and double reduction. 
+This is compiled C code that can be used to simulate backwards-in-time conditional 
+and marginal site frequency spectrums (SFS) for a population of tetraploids with 
+mixed mating (outcrossing and selfing) and double reduction. 
+
+Generations are non-overlapping and mixed-mating follows a Wright-Fisher model.
+Here we include both recent ancestries conditional of the 
+population pedigree (2-line process) and deep ancestry (4-line process).
+Mutation and selection are not included in this model. 
+
+The output includes a site frequency spectrum that represents the sum of 
+the branch length (\textit{i.e.}, time since the ancestor node) with a number of
+descendants. Here, the conditional SFS is conditional on the population pedigree 
+and the marginal SFS is across all pedigrees
 
 #### Parameters: 
       
-- **samplesize**: Number of autotetraploid inidividuals to simulate.     
+- **samplesize**: Sample size (n), or the number of autotetraploid individual to sample from the population (N). Here we assume N, or population size, has gone to infinity.
 - **numpedigrees**: Number of pedigrees to simulate. One conditional SFS will be simulated for each pedigree.      
-- **numloci**:  Number of gene genealogies to generate given each pedigree.      
+- **numloci**:Number of gene genealogies to generate given each pedigree. For each locus, we assume each individual has four alleles.       
 - **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, we refer to this value as r.      
 - **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
 - **alpha**: Probability of double reduction.      
@@ -66,7 +74,10 @@ Coalescence/tetraploidsfs 100 10 1000 4 0.5 0.01 simulationout.txt
 
 
 ### tetraploid2loci       
-This is compiled C code that can be used to simulate two unlinked loci.      
+This is compiled C code that can be used to simulate two unlinked loci.   
+
+Here, we calculate the genotype frequencies for two biallelic loci and 
+return the mean across all pedigrees for locus A and locus B.
 
 #### Parameters:     
 
@@ -90,10 +101,10 @@ Coalescence/tetraploid2loci 1 4 0.5 0 0.01 0.5 0.5 outfilename
 #### Returns:  
 
 1. **outfilenameA**     
-	- **meanDsA**         
+	- **meanDsA**: Mean genotype frequencies for AAAA, AAAa, AAaa, Aaaa, and aaaa.        
 	
 2.  **outfilenameB**     
-	- **meanDsB**     
+	- **meanDsB**: Mean genotype frequencies for BBBB, BBBb, BBbb, Bbbb, and bbbb.       
 	
 3.  **outfilenameAB**     
 	- **alphaA**     
@@ -102,9 +113,9 @@ Coalescence/tetraploid2loci 1 4 0.5 0 0.01 0.5 0.5 outfilename
 	- **pb**     
 	- **numpedigrees**     
 	- **max2lines**      
-	- **numsvals**     
-	- **sseries**     
-	- **meanDDsAB**     
+	- **numsvals**: Number of selfing rates included.     
+	- **sseries**: Selfing rates used to calculate output.     
+	- **meanDDsAB**: average of frequency of genotype A times frequency of genotype B for each selfing rate. 
 
 	
 ## AutoCoalR     
