@@ -49,7 +49,7 @@ and the marginal SFS is across all pedigrees
 - **samplesize**: Sample size (n), or the number of autotetraploid individual to sample from the population (N). Here we assume N, or population size, has gone to infinity.
 - **numpedigrees**: Number of pedigrees to simulate. One conditional SFS will be simulated for each pedigree.      
 - **numloci**:Number of gene genealogies to generate given each pedigree. For each locus, we assume each individual has four alleles.       
-- **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, we refer to this value as r.      
+- **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, this value is equivalent to \eqn{2^r}.      
 - **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
 - **alpha**: Probability of double reduction.      
 - **outfile**: where to store the output.      
@@ -82,12 +82,12 @@ return the mean across all pedigrees for locus A and locus B.
 #### Parameters:     
 
 - **numpedigrees**: Number of pedigrees to simulate.       
-- **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, we refer to this value as k.      
+- **max2lines**: Assumed number of 2-line branches at top of tree.    
 - **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
 - **alphaA**: Probability of double reduction at locus A.      
 - **alphaB**: Probability of double reduction at locus B.      
-- **pa**: Frequency of reference allele at locus A.      
-- **pb**: Frequency of reference allele at locus B.     
+- **pa**: Population frequency of focal allele a at locus A.   
+- **pb**: Population frequency of focal allele b at locus B.   
 - **outfilename**: Prefix for three output files.       
 	
 #### Usage in bash:     
@@ -115,7 +115,7 @@ Coalescence/tetraploid2loci 1 4 0.5 0 0.01 0.5 0.5 outfilename
 	- **max2lines**      
 	- **numsvals**: Number of selfing rates included.     
 	- **sseries**: Selfing rates used to calculate output.     
-	- **meanDDsAB**: average of frequency of genotype A times frequency of genotype B for each selfing rate. 
+	- **meanDDsAB**: Average of frequency of genotype A times frequency of genotype B for each selfing rate. 
 
 	
 ## AutoCoalR     

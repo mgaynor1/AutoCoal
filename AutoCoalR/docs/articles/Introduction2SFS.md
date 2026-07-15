@@ -1,12 +1,22 @@
 # Introduction2SFS
 
-## Site Frequency Spectrum Introduction
+## Site Frequency Spectrum - Introduction
+
+The calculated site frequency spectrum (SFS) is the sum of the branch
+length (, time since the ancestor node) with a number of descendants.
+Here, the conditional SFS is conditional on the population pedigree and
+marginal SFS is across all pedigrees.
 
 Here we recreate Figure 5 from the manuscript using the
 [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
 function.
 
 ### Generate the SFS
+
+Simulate backwards-in-time conditional and marginal site frequency
+spectrums (SFS) for a population of tetraploids with tetrasomic
+inheritance, mixed mating (outcrossing and selfing), and double
+reduction.
 
 ``` r
 outA <- tetraploid_sfs(samplesize = 5, # n = 5

@@ -7,9 +7,10 @@ template:
 reference:
 - title: Simulating SFS
   desc: |
-    Simulate site frequency spectrum.
+    Simulate tetraploids.
   contents:
   - tetraploid_sfs
+  - tetraploid_2loci
 - title: Helper functions
   desc: |
     Functions used in the simulating the SFS.
@@ -23,6 +24,7 @@ articles:
   contents:
   - IdentityByDecent
   - Introduction2SFS
+  - IdentityDisequilibrium
 navbar:
   structure:
     left:

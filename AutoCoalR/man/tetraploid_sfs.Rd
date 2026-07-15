@@ -18,16 +18,19 @@ Here we assume N, or population size, has gone to inifinity.}
 
 \item{alpha}{Probability of double reduction.  Value may range from 0 to 1.}
 
-\item{max2line}{Assumed number of 2-line branches at top of tree. In our manuscript, this is the r value.}
+\item{max2line}{Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.}
 }
 \value{
-\if{html}{\out{<div class="sourceCode">}}\preformatted{List of values, including: samplesize, numpedigrees, numloci, max2lines, s, alpha, SFSs: Conditional SFS for each pedigree, and margSFS.
-}\if{html}{\out{</div>}}
+List of values, including: samplesize, numpedigrees, numloci, max2lines, s, alpha, SFSs (Conditional SFS for each pedigree), and margSFS (the marginal SFS).
 }
 \description{
 Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
 population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
-Generations are non-overlapping and mixed-mating follows a Wright-Fisher model.
+Generations are non-overlapping and mixed-mating follows a Wright-Fisher model. Here we include both recent ancestries conditional of the population pedigree (2-line process)
+and deep ancestry (4-line process). Mutation and selection are not included in this model.
+The calculated site frequency spectrum is the sum of the branch length (i.e.,
+time since the ancestor node) with a number of descendants. Here, the conditional
+SFS is conditional on the population pedigree and marginal SFS is across all pedigrees.
 }
 \examples{
 out <- tetraploid_sfs(samplesize = 10,

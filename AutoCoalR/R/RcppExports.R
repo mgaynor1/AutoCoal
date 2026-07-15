@@ -33,15 +33,46 @@ BennettF <- function(s, a) {
     .Call(`_AutoCoalR_BennettF`, s, a)
 }
 
+#' @title Tetraploid two-locus genotype frequencies
+#' @description Simulate two unlinked loci backwards-in-time for a
+#' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+#' See `tetraploid_sfs()` for more information on the simulation.
+#' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
+#'
+#' @param numpedigrees Number of pedigrees to generate.
+#' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.
+#' @param s Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.
+#' @param alphaA Probability of double reduction at locus A.  Value may range from 0 to 1.
+#' @param alphaB Probability of double reduction at locus B.  Value may range from 0 to 1.
+#' @param pa Population frequency of focal allele a at locus A.
+#' @param pb Population frequency of focal allele b at locus B.
+#' @examples
+#' out <- tetraploid_2loci(numpedigrees = 1,
+#'                         max2line = 4,
+#'                         s = 0.010000,
+#'                         alphaA = 0.01,
+#'                         alphaB = 0.01,
+#'                         pa = 0.5,
+#'                         pb = 0.5)
+#' @returns List of values, including: numpedigrees, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
+#' DDs is a list of three items: meanDvectA, meanDvectB, and meanDDmat.
+tetraploid_2loci <- function(numpedigrees, max2lines, s, alphaA, alphaB, pa, pb) {
+    .Call(`_AutoCoalR_tetraploid_2loci`, numpedigrees, max2lines, s, alphaA, alphaB, pa, pb)
+}
+
 #' @title Tetraploid Coalescence Simulation
 #' @description Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
 #' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
-#' Generations are non-overlapping and mixed-mating follows a Wright-Fisher model.
+#' Generations are non-overlapping and mixed-mating follows a Wright-Fisher model. Here we include both recent ancestries conditional of the population pedigree (2-line process)
+#' and deep ancestry (4-line process). Mutation and selection are not included in this model.
+#' The calculated site frequency spectrum is the sum of the branch length (i.e.,
+#' time since the ancestor node) with a number of descendants. Here, the conditional
+#' SFS is conditional on the population pedigree and marginal SFS is across all pedigrees.
 #' @param samplesize Sample size (n), or the number of autotetraploid individual to sample from the population (N).
 #' Here we assume N, or population size, has gone to inifinity.
 #' @param numpedigrees Number of pedigrees to generate.
 #' @param numloci Number of gene genealogies to generate given each pedigree. Each individual has four alleles at each locus.
-#' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this is the r value.
+#' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.
 #' @param s Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.
 #' @param alpha Probability of double reduction.  Value may range from 0 to 1.
 #' @examples
@@ -51,7 +82,7 @@ BennettF <- function(s, a) {
 #'                       max2lines = 4,
 #'                       s = 0.5,
 #'                       alpha = 0.01)
-#' @returns 	List of values, including: samplesize, numpedigrees, numloci, max2lines, s, alpha, SFSs: Conditional SFS for each pedigree, and margSFS.
+#' @returns List of values, including: samplesize, numpedigrees, numloci, max2lines, s, alpha, SFSs (Conditional SFS for each pedigree), and margSFS (the marginal SFS).
 tetraploid_sfs <- function(samplesize, numpedigrees, numloci, max2lines, s, alpha) {
     .Call(`_AutoCoalR_tetraploid_sfs`, samplesize, numpedigrees, numloci, max2lines, s, alpha)
 }
