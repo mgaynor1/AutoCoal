@@ -10,3 +10,7 @@
 
   Learn more about generating and intrepreting site frequency spectrums
   (SFS).
+
+- [IdentityDisequilibrium](http://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.md):
+
+  Learn more about the Identity Disequilibrium in a tetraploid!

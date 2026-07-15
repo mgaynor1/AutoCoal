@@ -46,6 +46,7 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/IdentityByDecent.html">IdentityByDecent</a></li>
     <li><a class="dropdown-item" href="../articles/Introduction2SFS.html">Introduction2SFS</a></li>
+    <li><a class="dropdown-item" href="../articles/IdentityDisequilibrium.html">IdentityDisequilibrium</a></li>
   </ul>
 </li>
       </ul>
@@ -85,13 +86,21 @@
     
     
 <div class="section level2">
-<h2 id="site-frequency-spectrum-introduction">Site Frequency Spectrum Introduction<a class="anchor" aria-label="anchor" href="#site-frequency-spectrum-introduction"></a>
+<h2 id="site-frequency-spectrum---introduction">Site Frequency Spectrum - Introduction<a class="anchor" aria-label="anchor" href="#site-frequency-spectrum---introduction"></a>
 </h2>
+<p>The calculated site frequency spectrum (SFS) is the sum of the branch
+length (, time since the ancestor node) with a number of descendants.
+Here, the conditional SFS is conditional on the population pedigree and
+marginal SFS is across all pedigrees.</p>
 <p>Here we recreate Figure 5 from the manuscript using the
 <code><a href="../reference/tetraploid_sfs.html">tetraploid_sfs()</a></code> function.</p>
 <div class="section level3">
 <h3 id="generate-the-sfs">Generate the SFS<a class="anchor" aria-label="anchor" href="#generate-the-sfs"></a>
 </h3>
+<p>Simulate backwards-in-time conditional and marginal site frequency
+spectrums (SFS) for a population of tetraploids with tetrasomic
+inheritance, mixed mating (outcrossing and selfing), and double
+reduction.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">outA</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tetraploid_sfs.html">tetraploid_sfs</a></span><span class="op">(</span>samplesize <span class="op">=</span> <span class="fl">5</span>, <span class="co"># n = 5</span></span>
 <span>                      numpedigrees <span class="op">=</span>  <span class="fl">5</span>,</span>

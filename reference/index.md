@@ -2,10 +2,12 @@
 
 ## Simulating SFS
 
-Simulate site frequency spectrum.
+Simulate tetraploids.
 
 - [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
   : Tetraploid Coalescence Simulation
+- [`tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_2loci.md)
+  : Tetraploid two-locus genotype frequencies
 
 ## Helper functions
 
