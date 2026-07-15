@@ -97,7 +97,7 @@ following: 4 = homozygous (aaaa), 3 = triplex (Aaaa), 2 = duplex (AAaa),
 
 Summarizing:
 
-- No matter the selfing rate, excess: (00) (04),(40),(44),(11),(22),(33)
+- No matter the selfing rate, excess: (00),(04),(40),(44),(11),(22),(33)
   (7 total)  
 - Excess with dip: (23), (32) (2 total)  
 - No matter the selfing rate, deficiency: (01), (10), (14), (41) (4

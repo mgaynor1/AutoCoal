@@ -111,7 +111,7 @@ Here, we consider the following: 4 = homozygous (aaaa), 3 = triplex (Aaaa), 2 = 
 
 Summarizing:  
 
-- No matter the selfing rate, excess: (00) (04),(40),(44),(11),(22),(33) (7 total)    
+- No matter the selfing rate, excess: (00),(04),(40),(44),(11),(22),(33) (7 total)    
 - Excess with dip: (23), (32) (2 total)    
 - No matter the selfing rate, deficiency: (01), (10), (14), (41) (4 total)   
 - As selfing rate increases there is a shift from deficiency to excess: (12) at s = 0.69, (21) at s = 0.69, (13) at s = 0.88, (31) at s = 0.88 (4 total)   
