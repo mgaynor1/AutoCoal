@@ -137,10 +137,197 @@ Simplified:
               geom_hline(yintercept = 0) +
               labs(x = expression(italic(s)), y = expression(log[10]~excess))  +
               theme(legend.position = "none") +
-              theme(text = element_text(size = 8))
+              theme(text = element_text(size = 8)) + 
+  labs(title = "alpha = 0")
 
 
  excessplot
 ```
 
 ![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-4-1.png)
+
+### Impact of Double Reduction
+
+``` r
+sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
+avals <- c(1/24, 1/12, 1/8, 1/6)
+allddA <- c()
+allddB <- c()
+allmeanDD <- c()
+counter <- 1
+for(j in 1:length(avals)){
+for(i in 1:length(sset)){
+  out <- tetraploid_2loci(numpedigrees = 1000000, 
+                          max2lines = 8,
+                          s = sset[i], 
+                          alphaA = avals[j], 
+                          alphaB = avals[j],
+                          pa = 0.010000, 
+                          pb = 0.010000)
+  
+  allddA[[counter]] <- t(out$DDs$meanDvectA)
+  allddB[[counter]] <- t(out$DDs$meanDvectB)
+  allmeanDD[[counter]] <- out$DDs$meanDDmat
+  counter <- counter + 1
+}
+}
+```
+
+``` r
+keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
+keyB <- c("BBBB", "BBBb", "BBbb", "Bbbb", "bbbb")
+fillme <- c()
+avals <- c(1/24, 1/12, 1/8, 1/6)
+
+count2 <- 1
+  addme <- -1
+# row, column
+for(x in 1:4){
+  av <- avals[x]
+  addme <- addme+1
+for(r in 1:101){
+  collect <- matrix(ncol = 8, nrow = 25)
+  collect[,1] <-  sset[r]
+  collect[,2] <-  av
+  counter <- 1
+  for(i in 1:5){
+    for(j in 1:5){
+      index <- ((av*101)+r)
+      collect[counter,3] <- keyA[i]
+      collect[counter,4] <- keyB[j]
+      collect[counter,5] <- allmeanDD[[index]][i, j]
+      collect[counter,6] <- allddA[[index]][1, i]
+      collect[counter,7] <- allddB[[index]][1, j]
+      collect[counter,8] <- as.numeric(log10(allmeanDD[[index]][i, j]) -
+                               log10(allddA[[index]][1, i]) - 
+                               log10(allddB[[index]][1, j]))
+      counter <- counter + 1
+    }
+  }
+
+  fillme[[count2]] <- collect
+  count2 <- count2 +1
+  }
+}
+  
+allalph <- do.call(rbind, fillme)
+ALLalph <- as.data.frame(allalph)
+colnames(ALLalph) <- c("s", "alpha", "Row", "Column", "jointfreq", "freqA", "freqB", "pme")
+ALLalph$pme <- as.numeric(ALLalph$pme)
+ALLalph$s <- as.numeric(ALLalph$s)
+ALLalph$alpha <- as.numeric(ALLalph$alpha)
+ALLalph$jointfreq<- round(as.numeric(ALLalph$jointfreq), digits = 7)
+ALLalph$freqA<- as.numeric(ALLalph$freqA)
+ALLalph$freqB <- as.numeric(ALLalph$freqB)
+ALLalph$Row <- factor(ALLalph$Row, levels = c("AAAA", "AAAa",
+                      "AAaa", "Aaaa",
+                      "aaaa"))
+ALLalph$Column <- factor(ALLalph$Column, levels =  c("BBBB", "BBBb",
+                      "BBbb", "Bbbb",
+                      "bbbb"))
+```
+
+``` r
+ALLalph1 <- ALLalph[which(ALLalph$alpha == (unique(ALLalph$alpha))[1]), ]
+ALLalph2 <- ALLalph[which(ALLalph$alpha == (unique(ALLalph$alpha))[2]), ]
+ALLalph3 <- ALLalph[which(ALLalph$alpha ==  (unique(ALLalph$alpha))[3]), ]
+ALLalph4 <- ALLalph[which(ALLalph$alpha == (unique(ALLalph$alpha))[4]), ]
+excessplota1 <- ggplot(ALLalph1, aes(x = s, y = pme)) +
+               geom_link2(aes(colour = after_stat(ifelse(y > 0, 
+                                                         "positve", 
+                                                         "negative")))) +
+              scale_color_manual(values = c("#2c7bb6",  "#d7191c")) +
+              facet_grid2(Row ~ Column, scale = "free_y", axes = "y", independent = "y") +
+              theme_bw() +
+              scale_x_continuous(breaks = c(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                 labels = c("0.", "0.2", "0.4", "0.6", "0.8", "1.")) +
+              geom_hline(yintercept = 0) +
+              labs(x = expression(italic(s)), y = expression(log[10]~excess))  +
+              theme(legend.position = "none") +
+              theme(text = element_text(size = 8)) +
+  labs(title="alpha = 1/24")
+excessplota2 <- ggplot(ALLalph2, aes(x = s, y = pme)) +
+               geom_link2(aes(colour = after_stat(ifelse(y > 0, 
+                                                         "positve", 
+                                                         "negative")))) +
+              scale_color_manual(values = c("#2c7bb6",  "#d7191c")) +
+              facet_grid2(Row ~ Column, scale = "free_y", axes = "y", independent = "y") +
+              theme_bw() +
+              scale_x_continuous(breaks = c(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                 labels = c("0.", "0.2", "0.4", "0.6", "0.8", "1.")) +
+              geom_hline(yintercept = 0) +
+              labs(x = expression(italic(s)), y = expression(log[10]~excess))  +
+              theme(legend.position = "none") +
+              theme(text = element_text(size = 8)) +
+   labs(title="alpha = 1/12")
+
+excessplota3 <- ggplot(ALLalph3, aes(x = s, y = pme)) +
+               geom_link2(aes(colour = after_stat(ifelse(y > 0, 
+                                                         "positve", 
+                                                         "negative")))) +
+              scale_color_manual(values = c("#2c7bb6",  "#d7191c")) +
+              facet_grid2(Row ~ Column, scale = "free_y", axes = "y", independent = "y") +
+              theme_bw() +
+              scale_x_continuous(breaks = c(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                 labels = c("0.", "0.2", "0.4", "0.6", "0.8", "1.")) +
+              geom_hline(yintercept = 0) +
+              labs(x = expression(italic(s)), y = expression(log[10]~excess))  +
+              theme(legend.position = "none") +
+              theme(text = element_text(size = 8)) +
+ labs(title="alpha = 1/8")
+
+excessplota4 <- ggplot(ALLalph4, aes(x = s, y = pme)) +
+               geom_link2(aes(colour = after_stat(ifelse(y > 0, 
+                                                         "positve", 
+                                                         "negative")))) +
+              scale_color_manual(values = c("#2c7bb6",  "#d7191c")) +
+              facet_grid2(Row ~ Column, scale = "free_y", axes = "y", independent = "y") +
+              theme_bw() +
+              scale_x_continuous(breaks = c(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                 labels = c("0.", "0.2", "0.4", "0.6", "0.8", "1.")) +
+              geom_hline(yintercept = 0) +
+              labs(x = expression(italic(s)), y = expression(log[10]~excess))  +
+              theme(legend.position = "none") +
+              theme(text = element_text(size = 8)) +
+   labs(title="alpha = 1/6")
+```
+
+``` r
+excessplota1
+```
+
+![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-8-1.png)
+
+``` r
+excessplota2
+```
+
+![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-8-2.png)
+
+``` r
+excessplota3
+```
+
+![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-8-3.png)
+
+``` r
+excessplota4
+```
+
+![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-8-4.png)
+
+``` r
+library(gganimate)
+animation::saveGIF(
+  expr = {
+    plot(excessplot)
+    plot(excessplota1)
+    plot(excessplota2)
+    plot(excessplota3)
+    plot(excessplota4)
+  },
+  movie.name = "../man/figures//explicit_my3.gif"
+)
+```
+
+![](../reference/figures/explicit_my3.gif)
