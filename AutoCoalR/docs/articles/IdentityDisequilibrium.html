@@ -388,16 +388,38 @@ triplex-homozygotes.</li>
 <p><img src="IdentityDisequilibrium_files/figure-html/unnamed-chunk-8-4.png" class="r-plt" alt="" width="700"></p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gganimate.com" class="external-link">gganimate</a></span><span class="op">)</span></span>
-<span><span class="fu">animation</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/animation/man/saveGIF.html" class="external-link">saveGIF</a></span><span class="op">(</span></span>
-<span>  expr <span class="op">=</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">excessplot</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">excessplota1</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">excessplota2</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">excessplota3</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">excessplota4</span><span class="op">)</span></span>
-<span>  <span class="op">}</span>,</span>
-<span>  movie.name <span class="op">=</span> <span class="st">"../man/figures//explicit_my3.gif"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-rust.r-universe.dev/gifski" class="external-link">gifski</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">plots</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
+<span>  <span class="va">excessplot</span>,</span>
+<span>  <span class="va">excessplota1</span>,</span>
+<span>  <span class="va">excessplota2</span>,</span>
+<span>  <span class="va">excessplota3</span>,</span>
+<span>  <span class="va">excessplota4</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"frame%03d.png"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">plots</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Save each plot at high resolution</span></span>
+<span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map2.html" class="external-link">walk2</a></span><span class="op">(</span><span class="va">plots</span>, <span class="va">files</span>, <span class="op">~</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsave.html" class="external-link">ggsave</a></span><span class="op">(</span></span>
+<span>  filename <span class="op">=</span> <span class="va">.y</span>,</span>
+<span>  plot <span class="op">=</span> <span class="va">.x</span>,</span>
+<span>  width <span class="op">=</span> <span class="fl">8</span>,</span>
+<span>  height <span class="op">=</span> <span class="fl">6</span>,</span>
+<span>  units <span class="op">=</span> <span class="st">"in"</span>,</span>
+<span>  dpi <span class="op">=</span> <span class="fl">300</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Create GIF</span></span>
+<span><span class="fu"><a href="https://r-rust.r-universe.dev/gifski/reference/gifski.html" class="external-link">gifski</a></span><span class="op">(</span></span>
+<span>  png_files <span class="op">=</span> <span class="va">files</span>,</span>
+<span>  gif_file <span class="op">=</span> <span class="st">"man/figures/explicit_my3.gif"</span>,</span>
+<span>  width <span class="op">=</span> <span class="fl">2400</span>,</span>
+<span>  height <span class="op">=</span> <span class="fl">1800</span>,</span>
+<span>  delay <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">files</span><span class="op">)</span></span></code></pre></div>
 <p><img src="../reference/figures/explicit_my3.gif"></p>
 </div>
 </div>

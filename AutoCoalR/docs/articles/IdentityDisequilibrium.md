@@ -318,16 +318,38 @@ excessplota4
 
 ``` r
 library(gganimate)
-animation::saveGIF(
-  expr = {
-    plot(excessplot)
-    plot(excessplota1)
-    plot(excessplota2)
-    plot(excessplota3)
-    plot(excessplota4)
-  },
-  movie.name = "../man/figures//explicit_my3.gif"
+library(gifski)
+
+plots <- list(
+  excessplot,
+  excessplota1,
+  excessplota2,
+  excessplota3,
+  excessplota4
 )
+
+files <- sprintf("frame%03d.png", seq_along(plots))
+
+# Save each plot at high resolution
+purrr::walk2(plots, files, ~ggsave(
+  filename = .y,
+  plot = .x,
+  width = 8,
+  height = 6,
+  units = "in",
+  dpi = 300
+))
+
+# Create GIF
+gifski(
+  png_files = files,
+  gif_file = "man/figures/explicit_my3.gif",
+  width = 2400,
+  height = 1800,
+  delay = 1
+)
+
+unlink(files)
 ```
 
 ![](../reference/figures/explicit_my3.gif)
