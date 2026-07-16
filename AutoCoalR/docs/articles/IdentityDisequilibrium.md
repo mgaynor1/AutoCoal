@@ -12,7 +12,9 @@ deficiency of AABb, AaBB, aaBb, Aabb).
 Here we explore two unlinked loci in a tetraploid with no double
 reduction.
 
-### Calculate Genotype Frequency for A and B
+### No Double Reduction - Alpha = 0
+
+#### Calculate Genotype Frequency for A and B
 
 Assuming a and b alleles are both rare (~1% population frequency), we
 calculate the joint frequencies and the frequency of each genotype at
@@ -39,7 +41,7 @@ for(i in 1:length(sset)){
 }
 ```
 
-### Format for Plotting
+#### Format
 
 Here we are converting the simulations into a plotable format and
 calculating excess/deficiency. Here, we calculate the log ratio of
@@ -85,7 +87,7 @@ ALL$Column <- factor(ALL$Column, levels =  c("BBBB", "BBBb",
                       "bbbb"))
 ```
 
-### Plot
+#### Plot
 
 Similarly to the diploid case, we see excess homozygote-homozygote
 (AAAABBBB, AAAAbbbb, aaaaBBBB, aaaabbbb).
@@ -148,35 +150,40 @@ Simplified:
 
 ### Impact of Double Reduction
 
+#### 1 \> Alpha \> 0
+
+##### Calculate Genotype Frequency for A and B
+
 ``` r
 sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
 avals <- c(1/24, 1/12, 1/8, 1/6)
-allddA <- c()
-allddB <- c()
-allmeanDD <- c()
-counter <- 1
+allddA <- list(c(),c(), c(),c() )
+allddB <- list(c(), c(), c(), c())
+allmeanDD <- list(c(), c(), c(), c())
 for(j in 1:length(avals)){
-for(i in 1:length(sset)){
-  out <- tetraploid_2loci(numpedigrees = 1000000, 
-                          max2lines = 8,
-                          s = sset[i], 
-                          alphaA = avals[j], 
-                          alphaB = avals[j],
-                          pa = 0.010000, 
-                          pb = 0.010000)
+  for(i in 1:length(sset)){
+    out <- tetraploid_2loci(numpedigrees = 1000000, 
+                            max2lines = 8,
+                            s = sset[i], 
+                            alphaA = avals[j], 
+                            alphaB = avals[j],
+                            pa = 0.010000, 
+                            pb = 0.010000)
+    
+    allddA[[j]][[i]] <- t(out$DDs$meanDvectA)
+    allddB[[j]][[i]]  <- t(out$DDs$meanDvectB)
+    allmeanDD[[j]][[i]] <- out$DDs$meanDDmat
   
-  allddA[[counter]] <- t(out$DDs$meanDvectA)
-  allddB[[counter]] <- t(out$DDs$meanDvectB)
-  allmeanDD[[counter]] <- out$DDs$meanDDmat
-  counter <- counter + 1
-}
+  }
 }
 ```
+
+##### Format
 
 ``` r
 keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
 keyB <- c("BBBB", "BBBb", "BBbb", "Bbbb", "bbbb")
-fillme <- c()
+fillme <- list(c(),c(), c(),c() )
 avals <- c(1/24, 1/12, 1/8, 1/6)
 
 count2 <- 1
@@ -184,7 +191,6 @@ count2 <- 1
 # row, column
 for(x in 1:4){
   av <- avals[x]
-  addme <- addme+1
 for(r in 1:101){
   collect <- matrix(ncol = 8, nrow = 25)
   collect[,1] <-  sset[r]
@@ -192,25 +198,23 @@ for(r in 1:101){
   counter <- 1
   for(i in 1:5){
     for(j in 1:5){
-      index <- ((av*101)+r)
       collect[counter,3] <- keyA[i]
       collect[counter,4] <- keyB[j]
-      collect[counter,5] <- allmeanDD[[index]][i, j]
-      collect[counter,6] <- allddA[[index]][1, i]
-      collect[counter,7] <- allddB[[index]][1, j]
-      collect[counter,8] <- as.numeric(log10(allmeanDD[[index]][i, j]) -
-                               log10(allddA[[index]][1, i]) - 
-                               log10(allddB[[index]][1, j]))
+      collect[counter,5] <- allmeanDD[[x]][[r]][i, j]
+      collect[counter,6] <- allddA[[x]][[r]][1, i]
+      collect[counter,7] <- allddB[[x]][[r]][1, j]
+      collect[counter,8] <- as.numeric(log10(allmeanDD[[x]][[r]][i, j]) -
+                               log10(allddA[[x]][[r]][1, i]) - 
+                               log10(allddB[[x]][[r]][1, j]))
       counter <- counter + 1
     }
   }
 
-  fillme[[count2]] <- collect
-  count2 <- count2 +1
+  fillme[[x]][[r]] <- collect
   }
 }
   
-allalph <- do.call(rbind, fillme)
+allalph <- rbind(do.call(rbind, fillme[[1]]), do.call(rbind, fillme[[2]]), do.call(rbind, fillme[[3]]), do.call(rbind, fillme[[4]]))
 ALLalph <- as.data.frame(allalph)
 colnames(ALLalph) <- c("s", "alpha", "Row", "Column", "jointfreq", "freqA", "freqB", "pme")
 ALLalph$pme <- as.numeric(ALLalph$pme)
@@ -226,6 +230,8 @@ ALLalph$Column <- factor(ALLalph$Column, levels =  c("BBBB", "BBBb",
                       "BBbb", "Bbbb",
                       "bbbb"))
 ```
+
+##### Plot
 
 ``` r
 ALLalph1 <- ALLalph[which(ALLalph$alpha == (unique(ALLalph$alpha))[1]), ]
@@ -316,40 +322,122 @@ excessplota4
 
 ![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-8-4.png)
 
+#### Alpha = 1
+
+##### Calculate Genotype Frequency for A and B
+
 ``` r
-library(gganimate)
-library(gifski)
+sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
+dd1A <- c()
+dd1B <- c()
+mean1DD <- c()
 
-plots <- list(
-  excessplot,
-  excessplota1,
-  excessplota2,
-  excessplota3,
-  excessplota4
-)
-
-files <- sprintf("frame%03d.png", seq_along(plots))
-
-# Save each plot at high resolution
-purrr::walk2(plots, files, ~ggsave(
-  filename = .y,
-  plot = .x,
-  width = 8,
-  height = 6,
-  units = "in",
-  dpi = 300
-))
-
-# Create GIF
-gifski(
-  png_files = files,
-  gif_file = "man/figures/explicit_my3.gif",
-  width = 2400,
-  height = 1800,
-  delay = 1
-)
-
-unlink(files)
+for(i in 1:length(sset)){
+  out <- tetraploid_2loci(numpedigrees = 1000000, 
+                          max2lines = 8,
+                          s = sset[i], 
+                          alphaA = 1.0, 
+                          alphaB = 1.0,
+                          pa = 0.010000, 
+                          pb = 0.010000)
+  
+  dd1A[[i]] <- t(out$DDs$meanDvectA)
+  dd1B[[i]] <- t(out$DDs$meanDvectB)
+  mean1DD[[i]] <- out$DDs$meanDDmat
+}
 ```
 
-![](../reference/figures/explicit_my3.gif)
+##### Format and Plot
+
+``` r
+keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
+keyB <- c("BBBB", "BBBb", "BBbb", "Bbbb", "bbbb")
+fillme <- c()
+# row, column
+for(r in 1:101){
+  collect <- matrix(ncol = 7, nrow = 25)
+  collect[,1] <-  sset[r]
+  counter <- 1
+  for(i in 1:5){
+    for(j in 1:5){
+      collect[counter,2] <- keyA[i]
+      collect[counter,3] <- keyB[j]
+      collect[counter,4] <- mean1DD[[r]][i, j]
+      collect[counter,5] <- dd1A[[r]][1, i]
+      collect[counter,6] <- dd1B[[r]][1, j]
+      collect[counter,7] <- as.numeric(log10(mean1DD[[r]][i, j]) -
+                               log10(dd1A[[r]][1, i]) - 
+                               log10(dd1B[[r]][1, j]))
+      counter <- counter + 1
+    }
+  }
+  fillme[[r]] <- collect
+}
+alla0 <- do.call(rbind, fillme)
+ALLa0 <- as.data.frame(alla0)
+colnames(ALLa0) <- c("s", "Row", "Column", "jointfreq", "freqA", "freqB", "pme")
+ALLa0$pme<- as.numeric(ALLa0$pme)
+ALLa0$s<- as.numeric(ALLa0$s)
+ALLa0$jointfreq<- round(as.numeric(ALL$jointfreq), digits = 7)
+ALLa0$freqA<- as.numeric(ALLa0$freqA)
+ALLa0$freqB <- as.numeric(ALLa0$freqB)
+ALLa0$Row <- factor(ALLa0$Row, levels = c("AAAA", "AAAa",
+                      "AAaa", "Aaaa",
+                      "aaaa"))
+ALLa0$Column <- factor(ALLa0$Column, levels =  c("BBBB", "BBBb",
+                      "BBbb", "Bbbb",
+                      "bbbb"))
+
+excessplota5 <- ggplot(ALLa0, aes(x = s, y = pme)) +
+               geom_link2(aes(colour = after_stat(ifelse(y > 0, 
+                                                         "positve", 
+                                                         "negative")))) +
+              scale_color_manual(values = c("#2c7bb6",  "#d7191c")) +
+              facet_grid2(Row ~ Column, scale = "free_y", axes = "y", independent = "y") +
+              theme_bw() +
+              scale_x_continuous(breaks = c(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                 labels = c("0.", "0.2", "0.4", "0.6", "0.8", "1.")) +
+              geom_hline(yintercept = 0) +
+              labs(x = expression(italic(s)), y = expression(log[10]~excess))  +
+              theme(legend.position = "none") +
+              theme(text = element_text(size = 8)) +
+   labs(title="alpha = 1")
+excessplota5
+```
+
+![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-10-1.png)
+
+### Combined Alpha
+
+#### Plot - 6 Alpha Values
+
+``` r
+ALL$alpha <- 0 
+ALLa0$alpha <- 1.0
+combo <- rbind(ALL, ALLalph, ALLa0)
+combo$alpha <- factor(combo$alpha, levels = c(0, unique(ALLalph$alpha), 1), 
+                      labels = c("0", "1/24", "1/12", "1/8", "1/6", "1"))
+
+ggplot(combo, aes(x = s, y = pme, 
+                       group = factor(alpha), color = factor(alpha))) +
+              geom_line() +
+              facet_grid2(Row ~ Column, scale = "free_y", 
+                          axes = "y", independent = "y") +
+              theme_bw() +
+              scale_x_continuous(breaks = c(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                 labels = c("0.", "0.2", "0.4", "0.6", "0.8", "1.")) +
+              geom_hline(yintercept = 0, alpha = 0.5) +
+              labs(x = expression(italic(s)), y = expression(log[10]~excess))  +
+              #theme(legend.position = "none") +
+              theme(text = element_text(size = 8)) 
+```
+
+![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-11-1.png)
+
+#### GIF - 6 Alpha Values
+
+![](../reference/figures/gganimate-2.gif)
+
+#### GIF - 25 Alpha Values
+
+![](../reference/figures/gganimate-alpha.gif)
