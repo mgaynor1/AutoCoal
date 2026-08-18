@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>IdentityDisequilibrium • AutoCoalR</title>
 <script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="IdentityDisequilibrium">
 <meta name="description" content="Learn more about the Identity Disequilibrium in a tetraploid!
@@ -112,7 +112,7 @@ loci A and B for selfing rates between 0 and 1.</p>
 <span><span class="va">meanDD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="kw">for</span><span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">sset</span><span class="op">)</span><span class="op">)</span><span class="op">{</span></span>
-<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tetraploid_2loci.html">tetraploid_2loci</a></span><span class="op">(</span>numpedigrees <span class="op">=</span> <span class="fl">1000000</span>, </span>
+<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tetraploid_2loci.html">tetraploid_2loci</a></span><span class="op">(</span>numloci <span class="op">=</span> <span class="fl">1000000</span>, </span>
 <span>                          max2lines <span class="op">=</span> <span class="fl">8</span>,</span>
 <span>                          s <span class="op">=</span> <span class="va">sset</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, </span>
 <span>                          alphaA <span class="op">=</span> <span class="fl">0.000000</span>, </span>
@@ -254,7 +254,7 @@ triplex-homozygotes.</li>
 <span><span class="va">allmeanDD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span><span class="op">(</span><span class="va">j</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">avals</span><span class="op">)</span><span class="op">)</span><span class="op">{</span></span>
 <span>  <span class="kw">for</span><span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">sset</span><span class="op">)</span><span class="op">)</span><span class="op">{</span></span>
-<span>    <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tetraploid_2loci.html">tetraploid_2loci</a></span><span class="op">(</span>numpedigrees <span class="op">=</span> <span class="fl">1000000</span>, </span>
+<span>    <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tetraploid_2loci.html">tetraploid_2loci</a></span><span class="op">(</span>numloci <span class="op">=</span> <span class="fl">1000000</span>, </span>
 <span>                            max2lines <span class="op">=</span> <span class="fl">8</span>,</span>
 <span>                            s <span class="op">=</span> <span class="va">sset</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, </span>
 <span>                            alphaA <span class="op">=</span> <span class="va">avals</span><span class="op">[</span><span class="va">j</span><span class="op">]</span>, </span>
@@ -415,7 +415,7 @@ triplex-homozygotes.</li>
 <span><span class="va">mean1DD</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
 <span><span class="kw">for</span><span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">sset</span><span class="op">)</span><span class="op">)</span><span class="op">{</span></span>
-<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tetraploid_2loci.html">tetraploid_2loci</a></span><span class="op">(</span>numpedigrees <span class="op">=</span> <span class="fl">1000000</span>, </span>
+<span>  <span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tetraploid_2loci.html">tetraploid_2loci</a></span><span class="op">(</span>numloci <span class="op">=</span> <span class="fl">1000000</span>, </span>
 <span>                          max2lines <span class="op">=</span> <span class="fl">8</span>,</span>
 <span>                          s <span class="op">=</span> <span class="va">sset</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, </span>
 <span>                          alphaA <span class="op">=</span> <span class="fl">1.0</span>, </span>
@@ -517,14 +517,15 @@ triplex-homozygotes.</li>
 <p><img src="IdentityDisequilibrium_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level4">
-<h4 id="gif---6-alpha-values">GIF - 6 Alpha Values<a class="anchor" aria-label="anchor" href="#gif---6-alpha-values"></a>
-</h4>
-<p><img src="../reference/figures/gganimate-2.gif"></p>
-</div>
-<div class="section level4">
 <h4 id="gif---25-alpha-values">GIF - 25 Alpha Values<a class="anchor" aria-label="anchor" href="#gif---25-alpha-values"></a>
 </h4>
 <p><img src="../reference/figures/gganimate-alpha.gif"></p>
+</div>
+<div class="section level4">
+<h4 id="gif---covariance">GIF - Covariance<a class="anchor" aria-label="anchor" href="#gif---covariance"></a>
+</h4>
+<p>Here we plot the covariance P(X_A, X_B)-P(X_A)P(X_B).</p>
+<p><img src="../reference/figures/gganimate-covar4alphacolor.gif"></p>
 </div>
 </div>
 </div>

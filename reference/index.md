@@ -1,17 +1,19 @@
 # Package index
 
-## Simulating SFS
+## Simulating autotetraploids
 
-Simulate tetraploids.
+Simulate site frequency spectrums and genotype frequencies.
 
 - [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
   : Tetraploid Coalescence Simulation
 - [`tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_2loci.md)
   : Tetraploid two-locus genotype frequencies
+- [`more_tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/more_tetraploid_2loci.md)
+  : More tetraploid two-locus genotype frequencies
 
 ## Helper functions
 
-Functions used in the simulating the SFS.
+Functions used to understand the simulations or calculate IBD.
 
 - [`IBDprobCalc()`](http://mlgaynor.com/AutoCoal/reference/IBDprobCalc.md)
   : Identity by Decent Probability Calculation
