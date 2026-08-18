@@ -39,7 +39,7 @@ BennettF <- function(s, a) {
 #' See `tetraploid_sfs()` for more information on the simulation.
 #' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 #'
-#' @param numpedigrees Number of pedigrees to generate.
+#' @param numloci Number of loci to generate.
 #' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.
 #' @param s Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.
 #' @param alphaA Probability of double reduction at locus A.  Value may range from 0 to 1.
@@ -47,17 +47,42 @@ BennettF <- function(s, a) {
 #' @param pa Population frequency of focal allele a at locus A.
 #' @param pb Population frequency of focal allele b at locus B.
 #' @examples
-#' out <- tetraploid_2loci(numpedigrees = 1,
+#' out <- tetraploid_2loci(numloci = 1,
 #'                         max2line = 4,
 #'                         s = 0.010000,
 #'                         alphaA = 0.01,
 #'                         alphaB = 0.01,
 #'                         pa = 0.5,
 #'                         pb = 0.5)
-#' @returns List of values, including: numpedigrees, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
+#' @returns List of values, including: numloci, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
 #' DDs is a list of three items: meanDvectA, meanDvectB, and meanDDmat.
-tetraploid_2loci <- function(numpedigrees, max2lines, s, alphaA, alphaB, pa, pb) {
-    .Call(`_AutoCoalR_tetraploid_2loci`, numpedigrees, max2lines, s, alphaA, alphaB, pa, pb)
+tetraploid_2loci <- function(numloci, max2lines, s, alphaA, alphaB, pa, pb) {
+    .Call(`_AutoCoalR_tetraploid_2loci`, numloci, max2lines, s, alphaA, alphaB, pa, pb)
+}
+
+#' @title More tetraploid two-locus genotype frequencies
+#' @description Simulate two unlinked loci backwards-in-time for a
+#' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+#' See `tetraploid_sfs()` for more information on the simulation.
+#' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
+#'
+#' @param numloci Number of loci to generate.
+#' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.
+#' @param alphaA Probability of double reduction at locus A.  Value may range from 0 to 1.
+#' @param alphaB Probability of double reduction at locus B.  Value may range from 0 to 1.
+#' @param pa Population frequency of focal allele a at locus A.
+#' @param pb Population frequency of focal allele b at locus B.
+#' @examples
+#' out <- more_tetraploid_2loci(numloci = 1,
+#'                         max2line = 8,
+#'                         alphaA = 0.01,
+#'                         alphaB = 0.01,
+#'                         pa = 0.5,
+#'                         pb = 0.5)
+#' @returns List of values, including: numloci, max2lines,  alphaA, alphaB, pa, pb, and DDs.
+#' DDs is a list of three items: meanDvectA, meanDvectB, meanDDmat, and svec.
+more_tetraploid_2loci <- function(numloci, max2lines, alphaA, alphaB, pa, pb) {
+    .Call(`_AutoCoalR_more_tetraploid_2loci`, numloci, max2lines, alphaA, alphaB, pa, pb)
 }
 
 #' @title Tetraploid Coalescence Simulation

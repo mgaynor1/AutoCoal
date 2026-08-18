@@ -175,6 +175,7 @@ arma::mat ComputeFtoDmat(const double p){
 Rcpp::List WriteMeanDDsSeriesAB(const int numpedigrees, const int max2lines,
                                 const double alphaA, const double alphaB,
                                 const double pa, const double pb, const double s){
+
   arma::mat FtoDmatA = ComputeFtoDmat(pa);
   arma::mat FtoDmatB = ComputeFtoDmat(pb);
   arma::vec DvectA(5);
@@ -225,7 +226,6 @@ Rcpp::List WriteMeanDDsSeriesAB(const int numpedigrees, const int max2lines,
     }else{
       refill_kvals(kvals, s, toplevel, numksthislevel);
 
-      // ✅ FIX 2: Reset M2vals to identity at the start of each pedigree
       using Mat4 = arma::mat;                 // 4 × 4
       std::vector<std::vector<Mat4>> M2valsA; // M2vals[i][j] is a 4×4 matrix
       std::vector<std::vector<Mat4>> M2valsB; // M2vals[i][j] is a 4×4 matrix
@@ -308,13 +308,166 @@ Rcpp::List WriteMeanDDsSeriesAB(const int numpedigrees, const int max2lines,
 }
 
 
+
+Rcpp::List WriteMeanDDsSeriesABmanys(const int numpedigrees, const int max2lines,
+                                const double alphaA, const double alphaB,
+                                const double pa, const double pb){
+
+  arma::mat mainmeanDvectA(5, 101);
+  arma::mat mainmeanDvectB(5, 101);
+  Rcpp::List mainmeanDDmat(101);
+  arma::vec svec(101);
+  for(double re=0.0; re < 101.0;re++){
+    svec(re) = (0.01*re);
+  }
+
+  arma::mat FtoDmatA = ComputeFtoDmat(pa);
+  arma::mat FtoDmatB = ComputeFtoDmat(pb);
+  arma::vec DvectA(5);
+  arma::vec DvectB(5);
+  arma::vec meanDvectA(5);
+  arma::vec meanDvectB(5);
+  arma::mat meanDDmat(5,5);
+
+  int toplevel;
+  if(max2lines < 0 || max2lines%2 != 0){
+    Rcpp::Rcerr << "0, 2, 4, 8, 16, etc., are the only possible values for max2lines in ComputeCondFvect() \n";
+  } if(max2lines==0){
+    toplevel = 0;
+    } else{
+    double d = static_cast<double>(max2lines);
+    double r = std::log2(d);
+    toplevel = static_cast<int>(r);
+  }
+    arma::vec  numksthislevel(toplevel+1);
+    for(int i=0;i<=toplevel;i++){
+      numksthislevel(i) = (int)pow(2.0,(double)i);
+    }
+    auto kvals = allocate_kvals(toplevel, numksthislevel);
+    arma::mat M2kA(4,4);
+    arma::mat M2kB(4,4);
+
+    arma::mat M2capA(4,4);
+    arma::mat M2capB(4,4);
+
+    arma::vec M4k1A(14);
+    arma::vec M4k1B(14);
+
+    arma::mat RA(14,5);
+    arma::mat RB(14,5);
+
+    arma::vec FvectA(5);
+    arma::vec FvectB(5);
+
+
+  for(int al = 0; al < 101; al++){
+    double s = svec(al);
+
+    arma::mat P2A = setP2(s, alphaA);
+    arma::mat P2B = setP2(s, alphaB);
+
+    for(int x = 0; x < numpedigrees; x++){
+      if(s == 1.0){
+        FvectA = {0.0, 0.0, 0.0, 0.0, 1.0};
+        FvectB = {0.0, 0.0, 0.0, 0.0, 1.0};
+      }else{
+        refill_kvals(kvals, s, toplevel, numksthislevel);
+
+        using Mat4 = arma::mat;                 // 4 × 4
+        std::vector<std::vector<Mat4>> M2valsA; // M2vals[i][j] is a 4×4 matrix
+        std::vector<std::vector<Mat4>> M2valsB; // M2vals[i][j] is a 4×4 matrix
+        // Outer vector – one entry per level 0 … toplevel
+        M2valsA.resize(toplevel + 1);
+        M2valsB.resize(toplevel + 1);
+
+        // The inner vector size depends on the level:
+        for (int i = 0; i <= toplevel; ++i) {
+          int n_j = static_cast<int>(numksthislevel(i));  // same as numksthislevel(i)
+          M2valsA[i].resize(n_j, arma::mat(4,4, arma::fill::eye)); // initialise each 4×4 with eye()
+          M2valsB[i].resize(n_j, arma::mat(4,4, arma::fill::eye)); // initialise each 4×4 with eye()
+        }
+
+        for(int i = toplevel; i >= 1; i--){
+          for(int j = 0; j<numksthislevel[i];j++){
+            M2kA = SetM2k(alphaA, kvals[i][j]);
+            M2kB = SetM2k(alphaB, kvals[i][j]);
+            if(i == toplevel){
+              M2valsA[i][j] = Multiply4by4(M2kA, P2A);
+              M2valsB[i][j] = Multiply4by4(M2kB, P2B);
+            }else{
+              M2capA = Average4by4(M2valsA[i+1][2*j],
+                                   M2valsA[i+1][2*j+1]);
+              M2capB = Average4by4(M2valsB[i+1][2*j],
+                                   M2valsB[i+1][2*j+1]);
+              M2valsA[i][j] = Multiply4by4(M2kA, M2capA);
+              M2valsB[i][j] = Multiply4by4(M2kB, M2capB);
+            }
+          }
+        }
+        /* separately do the last case "i=0" for the 4-line part of the ancestry: */
+        M4k1A = SetM4k1(alphaA, kvals[0][0]);
+        M4k1B = SetM4k1(alphaB, kvals[0][0]);
+        //M4cap = SetM4cap(M2vals[1][0], M2vals[1][1]);
+        if(toplevel == 0){
+          RA = SetR(P2A, P2A);
+          RB = SetR(P2B, P2B);
+        }else{
+          RA = SetR(M2valsA[1][0], M2valsA[1][1]);
+          RB = SetR(M2valsB[1][0], M2valsB[1][1]);
+        }
+
+        for(int i=0;i<5;i++) {
+          FvectA(i) = 0.0;
+          FvectB(i) = 0.0;
+          for(int j=0;j<14;j++) {
+            FvectA(i) += M4k1A(j)*RA(j,i);
+            FvectB(i) += M4k1B(j)*RB(j,i);
+          }
+        }
+      }
+      for(int i=0;i<5;i++) {
+        DvectA(i) = 0.0;
+        DvectB(i) = 0.0;
+        for(int j=0;j<5;j++){
+          DvectB(i) += FtoDmatB(i, j)*FvectB(j);
+          DvectA(i) += FtoDmatA(i, j)*FvectA(j);
+        }
+      }
+      for(int i=0;i<5;i++) {
+        meanDvectA(i) += DvectA(i);
+        meanDvectB(i) += DvectB(i);
+        for(int j=0;j<5;j++)
+          meanDDmat(i,j) += DvectA(i)*DvectB(j);
+      }
+    }
+
+    double n = static_cast<double>(numpedigrees);
+    for(int i=0;i<5;i++) {
+      meanDvectA(i) /= n;
+      meanDvectB(i) /= n;
+      for(int j=0;j<5;j++)
+        meanDDmat(i,j) /= n;
+    }
+
+  mainmeanDvectA.col(al) = meanDvectA;
+  mainmeanDvectB.col(al) = meanDvectB;
+  mainmeanDDmat[al] = meanDDmat;
+
+  }
+
+  return Rcpp::List::create(Rcpp::Named("meanDvectA") = mainmeanDvectA,
+                            Rcpp::Named("meanDvectB") = mainmeanDvectB,
+                            Rcpp::Named("meanDDmat") = mainmeanDDmat,
+                            Rcpp::Named("svec") = svec);
+}
+
 //' @title Tetraploid two-locus genotype frequencies
 //' @description Simulate two unlinked loci backwards-in-time for a
 //' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
 //' See `tetraploid_sfs()` for more information on the simulation.
 //' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 //'
-//' @param numpedigrees Number of pedigrees to generate.
+//' @param numloci Number of loci to generate.
 //' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.
 //' @param s Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.
 //' @param alphaA Probability of double reduction at locus A.  Value may range from 0 to 1.
@@ -322,17 +475,17 @@ Rcpp::List WriteMeanDDsSeriesAB(const int numpedigrees, const int max2lines,
 //' @param pa Population frequency of focal allele a at locus A.
 //' @param pb Population frequency of focal allele b at locus B.
 //' @examples
-//' out <- tetraploid_2loci(numpedigrees = 1,
+//' out <- tetraploid_2loci(numloci = 1,
 //'                         max2line = 4,
 //'                         s = 0.010000,
 //'                         alphaA = 0.01,
 //'                         alphaB = 0.01,
 //'                         pa = 0.5,
 //'                         pb = 0.5)
-//' @returns List of values, including: numpedigrees, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
+//' @returns List of values, including: numloci, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
 //' DDs is a list of three items: meanDvectA, meanDvectB, and meanDDmat.
 // [[Rcpp::export]]
-Rcpp::List tetraploid_2loci(int numpedigrees,
+Rcpp::List tetraploid_2loci(int numloci,
                      int max2lines,
                      double s,
                      double alphaA,
@@ -343,21 +496,71 @@ Rcpp::List tetraploid_2loci(int numpedigrees,
   auto start = std::chrono::steady_clock::now();
   Rcpp::Rcout  << "Starting now." << "\n";
 
-  Rcpp::List DD = WriteMeanDDsSeriesAB(numpedigrees, max2lines, alphaA, alphaB, pa, pb, s);
+  Rcpp::List DD = WriteMeanDDsSeriesAB(numloci, max2lines, alphaA, alphaB, pa, pb, s);
 
   auto elapsed = std::chrono::steady_clock::now() - start;
   Rcpp::Rcout << "Elapsed (seconds): "
               << std::chrono::duration_cast<std::chrono::seconds>(elapsed).count()
               << " s\n";
-  return Rcpp::List::create(Rcpp::Named("numpedigrees") = numpedigrees,
+  return Rcpp::List::create(Rcpp::Named("numpedigrees") = numloci,
              Rcpp::Named("max2lines") = max2lines,
              Rcpp::Named("selfing") = s,
              Rcpp::Named("alphaA") = alphaA,
              Rcpp::Named("alphaB") = alphaB,
              Rcpp::Named("pa") = pa,
              Rcpp::Named("pb") = pb,
-            Rcpp::Named("DDs") = DD);
+             Rcpp::Named("DDs") = DD);
 }
+
+
+
+//' @title More tetraploid two-locus genotype frequencies
+//' @description Simulate two unlinked loci backwards-in-time for a
+//' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+//' See `tetraploid_sfs()` for more information on the simulation.
+//' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
+//'
+//' @param numloci Number of loci to generate.
+//' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.
+//' @param alphaA Probability of double reduction at locus A.  Value may range from 0 to 1.
+//' @param alphaB Probability of double reduction at locus B.  Value may range from 0 to 1.
+//' @param pa Population frequency of focal allele a at locus A.
+//' @param pb Population frequency of focal allele b at locus B.
+//' @examples
+//' out <- more_tetraploid_2loci(numloci = 1,
+//'                         max2line = 8,
+//'                         alphaA = 0.01,
+//'                         alphaB = 0.01,
+//'                         pa = 0.5,
+//'                         pb = 0.5)
+//' @returns List of values, including: numloci, max2lines,  alphaA, alphaB, pa, pb, and DDs.
+//' DDs is a list of three items: meanDvectA, meanDvectB, meanDDmat, and svec.
+// [[Rcpp::export]]
+Rcpp::List more_tetraploid_2loci(int numloci,
+                                   int max2lines,
+                                   double alphaA,
+                                   double alphaB,
+                                   double pa,
+                                   double pb){
+
+         auto start = std::chrono::steady_clock::now();
+         Rcpp::Rcout  << "Starting now." << "\n";
+
+         Rcpp::List DD = WriteMeanDDsSeriesABmanys(numloci, max2lines, alphaA, alphaB, pa, pb);
+
+         auto elapsed = std::chrono::steady_clock::now() - start;
+         Rcpp::Rcout << "Elapsed (seconds): "
+                     << std::chrono::duration_cast<std::chrono::seconds>(elapsed).count()
+                     << " s\n";
+         return Rcpp::List::create(Rcpp::Named("numloci") = numloci,
+                                   Rcpp::Named("max2lines") = max2lines,
+                                   Rcpp::Named("alphaA") = alphaA,
+                                   Rcpp::Named("alphaB") = alphaB,
+                                   Rcpp::Named("pa") = pa,
+                                   Rcpp::Named("pb") = pb,
+                                   Rcpp::Named("DDs") = DD);
+       }
+
 
 
 

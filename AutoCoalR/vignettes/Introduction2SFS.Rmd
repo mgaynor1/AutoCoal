@@ -14,9 +14,9 @@ resource_files:
 
 # Site Frequency Spectrum - Introduction
 
-The calculated site frequency spectrum (SFS) is the sum of the branch length (\texit{i.e.}, time since the ancestor node) with a number of descendants.  Here, the conditional SFS is conditional on the population pedigree and marginal SFS is across all pedigrees.
+The calculated site frequency spectrum (SFS) is the sum of the branch length (\textit{i.e.}, time since the ancestor node) with a number of descendants.  Here, the conditional SFS is conditional on the population pedigree and marginal SFS is across all pedigrees.
 
-Here we recreate Figure 5 from the manuscript using the `tetraploid_sfs()` function. 
+Here we are using the `tetraploid_sfs()` function to create SFS. 
 
 ```{r message=FALSE, warning=FALSE, include=FALSE, eval = TRUE}
 library(kableExtra)

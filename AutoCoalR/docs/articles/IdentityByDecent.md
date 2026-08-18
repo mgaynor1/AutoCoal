@@ -23,8 +23,7 @@ of each allele copy, with:
 Here we are going to use
 [`IBDprobCalc()`](http://mlgaynor.com/AutoCoal/reference/IBDprobCalc.md)
 to calculate the probability of IBD with different alpha values
-(probability of double reduction) and different selfing rates (s). Here
-we recreate Figure 1 in our manuscript.
+(probability of double reduction) and different selfing rates (s).
 
 ### Calculate the Probability of IBD
 
@@ -72,8 +71,6 @@ plot1 <- ggplot(p2)+
       theme_bw() +
       labs(title = "A. double-reduction probability, alpha = 0") +
       theme(title = element_text(size = 8)) +
-      scale_y_continuous(limits = c(0, 1),
-                                 breaks = c(0, 0.2, 0.4, 0.6, 0.8, 1.0)) +
      scale_x_continuous(limits = c(0, 1),
                                 breaks = c(0, 0.2, 0.4, 0.6, 0.8, 1.0))
   
@@ -101,9 +98,7 @@ plot2 <- ggplot(p3) +
                           expression(P["1,21"]))) +
       labs(color = NULL, title = "B. double-reduction probability, alpha = 1/6") +
       theme(title = element_text(size = 8)) +
-       scale_y_continuous(limits = c(0, 1),
-                                 breaks = c(0, 0.2, 0.4, 0.6, 0.8, 1.0)) +
-     scale_x_continuous(limits = c(0, 1),
+     scale_x_continuous(limits = c(0.0, 1.0),
                                 breaks = c(0, 0.2, 0.4, 0.6, 0.8, 1.0))
 ```
 

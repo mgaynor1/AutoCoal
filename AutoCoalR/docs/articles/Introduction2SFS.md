@@ -7,9 +7,9 @@ length (, time since the ancestor node) with a number of descendants.
 Here, the conditional SFS is conditional on the population pedigree and
 marginal SFS is across all pedigrees.
 
-Here we recreate Figure 5 from the manuscript using the
+Here we are using the
 [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
-function.
+function to create SFS.
 
 ### Generate the SFS
 

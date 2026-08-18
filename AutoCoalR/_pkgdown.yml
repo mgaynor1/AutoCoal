@@ -5,15 +5,16 @@ template:
   params:
      ganalytics: G-YEKNS4WT5L
 reference:
-- title: Simulating SFS
+- title: Simulating autotetraploids
   desc: |
-    Simulate tetraploids.
+    Simulate site frequency spectrums and genotype frequencies.
   contents:
   - tetraploid_sfs
   - tetraploid_2loci
+  - more_tetraploid_2loci
 - title: Helper functions
   desc: |
-    Functions used in the simulating the SFS.
+    Functions used to understand the simulations or calculate IBD.
   contents:
   - IBDprobCalc
   - BennettF

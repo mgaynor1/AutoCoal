@@ -11,6 +11,8 @@ resource_files:
   - ../data/outID2.RData
   - ../data/outID4.RData
   - ../data/outID5.RData
+  - ../man/figures/gganimate-covar4alphacolor.gif
+  - ../man/figures/gganimate-alpha.gif"
 ---
 # Identity Disequilibrium
 
@@ -31,6 +33,7 @@ library(ggforce)
 
 load("../data/outID2.RData")
 load("../data/outID4.RData")
+load("../data/outID5.RData")
 sset <- c(seq(from = 0, to = 0.99, length.out = 100), 1.0)
 ```
 
@@ -46,7 +49,7 @@ ddB <- c()
 meanDD <- c()
 
 for(i in 1:length(sset)){
-  out <- tetraploid_2loci(numpedigrees = 1000000, 
+  out <- tetraploid_2loci(numloci = 1000000, 
                           max2lines = 8,
                           s = sset[i], 
                           alphaA = 0.000000, 
@@ -164,7 +167,7 @@ allddB <- list(c(), c(), c(), c())
 allmeanDD <- list(c(), c(), c(), c())
 for(j in 1:length(avals)){
   for(i in 1:length(sset)){
-    out <- tetraploid_2loci(numpedigrees = 1000000, 
+    out <- tetraploid_2loci(numloci = 1000000, 
                             max2lines = 8,
                             s = sset[i], 
                             alphaA = avals[j], 
@@ -319,7 +322,7 @@ dd1B <- c()
 mean1DD <- c()
 
 for(i in 1:length(sset)){
-  out <- tetraploid_2loci(numpedigrees = 1000000, 
+  out <- tetraploid_2loci(numloci = 1000000, 
                           max2lines = 8,
                           s = sset[i], 
                           alphaA = 1.0, 
@@ -418,15 +421,15 @@ ggplot(combo, aes(x = s, y = pme,
               theme(text = element_text(size = 8)) 
 ```
 
-### GIF - 6 Alpha Values
-
-<img src="../man/figures/gganimate-2.gif"/>
-
-
-
 ### GIF - 25 Alpha Values
 
 <img src="../man/figures/gganimate-alpha.gif"/>
+
+### GIF - Covariance
+
+Here we plot the covariance P(X_A, X_B)-P(X_A)P(X_B). 
+
+<img src="../man/figures/gganimate-covar4alphacolor.gif"/>
 
 ```{r  message=FALSE, warning=FALSE, include = FALSE, eval = FALSE}
 library(gganimate)
@@ -521,15 +524,13 @@ for (j in seq_along(avals)) {
 
   for (i in seq_along(sset)) {
 
-    out <- tetraploid_2loci(
-      numpedigrees = 1000000,
-      max2lines = 8,
-      s = sset[i],
-      alphaA = avals[j],
-      alphaB = avals[j],
-      pa = 0.010000,
-      pb = 0.010000
-    )
+    out <- tetraploid_2loci(numloci = 1000000,
+                            max2lines = 8,
+                            s = sset[i],
+                            alphaA = avals[j],
+                            alphaB = avals[j],
+                            pa = 0.010000,
+                            pb = 0.010000)
 
     allddA[[j]][[i]] <- t(out$DDs$meanDvectA)
     allddB[[j]][[i]] <- t(out$DDs$meanDvectB)
@@ -537,10 +538,10 @@ for (j in seq_along(avals)) {
   }
 }
 
+```
 
 
-
-
+```{r message=FALSE, warning=FALSE, include = FALSE, eval = FALSE}
 
 keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
 keyB <- c("BBBB", "BBBb", "BBbb", "Bbbb", "bbbb")
@@ -619,6 +620,36 @@ animated_plot <- animate(
   renderer = gifski_renderer() # Highly recommended for high-quality GIFs
 )
 anim_save("gganimate-alpha.gif", animated_plot)
+```
+
+
+```{r message=FALSE, warning=FALSE, include = FALSE, eval = FALSE}
+p <- ggplot(ALLalph, aes(x = s, y = jointfreq, group = factor(alpha))) +
+        geom_line(mapping = aes(x = s, y = jointfreq)) +
+              
+         
+              facet_grid2(Row ~ Column, scale = "free_y", 
+                          axes = "y", independent = "y") +
+              theme_bw() +
+              scale_x_continuous(breaks = c(0.0, 0.2, 0.4, 0.6, 0.8, 1.0),
+                                 labels = c("0.", "0.2", "0.4", "0.6", "0.8", "1.")) +
+              geom_hline(yintercept = 0) +
+              labs(x = expression(italic(s)), y = "joint frequency")  +
+              #theme(legend.position = "none") +
+              theme(text = element_text(size = 10)) 
+#+
+   labs(title="alpha = {closest_state}") +
+     transition_states(alpha,transition_length = 6, state_length = 1 ) +
+  ease_aes('linear')
+
+animated_plot <- animate(
+  p, 
+  width = 1200,        # Width in pixels
+  height = 900,       # Height in pixels
+  res = 100,          # DPI (dots per inch)
+  renderer = gifski_renderer() # Highly recommended for high-quality GIFs
+)
+anim_save("gganimate-jointfreq.gif", animated_plot)
 ```
 
 

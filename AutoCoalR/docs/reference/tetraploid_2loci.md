@@ -11,14 +11,14 @@ pedigrees for locus A and locus B.
 ## Usage
 
 ``` r
-tetraploid_2loci(numpedigrees, max2lines, s, alphaA, alphaB, pa, pb)
+tetraploid_2loci(numloci, max2lines, s, alphaA, alphaB, pa, pb)
 ```
 
 ## Arguments
 
-- numpedigrees:
+- numloci:
 
-  Number of pedigrees to generate.
+  Number of loci to generate.
 
 - s:
 
@@ -50,14 +50,14 @@ tetraploid_2loci(numpedigrees, max2lines, s, alphaA, alphaB, pa, pb)
 
 ## Value
 
-List of values, including: numpedigrees, max2lines, s, alphaA, alphaB,
-pa, pb, and DDs. DDs is a list of three items: meanDvectA, meanDvectB,
-and meanDDmat.
+List of values, including: numloci, max2lines, s, alphaA, alphaB, pa,
+pb, and DDs. DDs is a list of three items: meanDvectA, meanDvectB, and
+meanDDmat.
 
 ## Examples
 
 ``` r
-out <- tetraploid_2loci(numpedigrees = 1,
+out <- tetraploid_2loci(numloci = 1,
                         max2line = 4,
                         s = 0.010000,
                         alphaA = 0.01,

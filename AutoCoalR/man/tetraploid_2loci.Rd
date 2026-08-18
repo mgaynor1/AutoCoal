@@ -4,10 +4,10 @@
 \alias{tetraploid_2loci}
 \title{Tetraploid two-locus genotype frequencies}
 \usage{
-tetraploid_2loci(numpedigrees, max2lines, s, alphaA, alphaB, pa, pb)
+tetraploid_2loci(numloci, max2lines, s, alphaA, alphaB, pa, pb)
 }
 \arguments{
-\item{numpedigrees}{Number of pedigrees to generate.}
+\item{numloci}{Number of loci to generate.}
 
 \item{s}{Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.}
 
@@ -22,7 +22,7 @@ tetraploid_2loci(numpedigrees, max2lines, s, alphaA, alphaB, pa, pb)
 \item{max2line}{Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.}
 }
 \value{
-List of values, including: numpedigrees, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
+List of values, including: numloci, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
 DDs is a list of three items: meanDvectA, meanDvectB, and meanDDmat.
 }
 \description{
@@ -32,7 +32,7 @@ See \code{tetraploid_sfs()} for more information on the simulation.
 Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 }
 \examples{
-out <- tetraploid_2loci(numpedigrees = 1,
+out <- tetraploid_2loci(numloci = 1,
                         max2line = 4,
                         s = 0.010000,
                         alphaA = 0.01,

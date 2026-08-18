@@ -27,7 +27,7 @@ ddB <- c()
 meanDD <- c()
 
 for(i in 1:length(sset)){
-  out <- tetraploid_2loci(numpedigrees = 1000000, 
+  out <- tetraploid_2loci(numloci = 1000000, 
                           max2lines = 8,
                           s = sset[i], 
                           alphaA = 0.000000, 
@@ -162,7 +162,7 @@ allddB <- list(c(), c(), c(), c())
 allmeanDD <- list(c(), c(), c(), c())
 for(j in 1:length(avals)){
   for(i in 1:length(sset)){
-    out <- tetraploid_2loci(numpedigrees = 1000000, 
+    out <- tetraploid_2loci(numloci = 1000000, 
                             max2lines = 8,
                             s = sset[i], 
                             alphaA = avals[j], 
@@ -333,7 +333,7 @@ dd1B <- c()
 mean1DD <- c()
 
 for(i in 1:length(sset)){
-  out <- tetraploid_2loci(numpedigrees = 1000000, 
+  out <- tetraploid_2loci(numloci = 1000000, 
                           max2lines = 8,
                           s = sset[i], 
                           alphaA = 1.0, 
@@ -434,10 +434,12 @@ ggplot(combo, aes(x = s, y = pme,
 
 ![](IdentityDisequilibrium_files/figure-html/unnamed-chunk-11-1.png)
 
-#### GIF - 6 Alpha Values
-
-![](../reference/figures/gganimate-2.gif)
-
 #### GIF - 25 Alpha Values
 
 ![](../reference/figures/gganimate-alpha.gif)
+
+#### GIF - Covariance
+
+Here we plot the covariance P(X_A, X_B)-P(X_A)P(X_B).
+
+![](../reference/figures/gganimate-covar4alphacolor.gif)

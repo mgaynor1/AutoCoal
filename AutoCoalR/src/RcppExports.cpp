@@ -36,19 +36,35 @@ BEGIN_RCPP
 END_RCPP
 }
 // tetraploid_2loci
-Rcpp::List tetraploid_2loci(int numpedigrees, int max2lines, double s, double alphaA, double alphaB, double pa, double pb);
-RcppExport SEXP _AutoCoalR_tetraploid_2loci(SEXP numpedigreesSEXP, SEXP max2linesSEXP, SEXP sSEXP, SEXP alphaASEXP, SEXP alphaBSEXP, SEXP paSEXP, SEXP pbSEXP) {
+Rcpp::List tetraploid_2loci(int numloci, int max2lines, double s, double alphaA, double alphaB, double pa, double pb);
+RcppExport SEXP _AutoCoalR_tetraploid_2loci(SEXP numlociSEXP, SEXP max2linesSEXP, SEXP sSEXP, SEXP alphaASEXP, SEXP alphaBSEXP, SEXP paSEXP, SEXP pbSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type numpedigrees(numpedigreesSEXP);
+    Rcpp::traits::input_parameter< int >::type numloci(numlociSEXP);
     Rcpp::traits::input_parameter< int >::type max2lines(max2linesSEXP);
     Rcpp::traits::input_parameter< double >::type s(sSEXP);
     Rcpp::traits::input_parameter< double >::type alphaA(alphaASEXP);
     Rcpp::traits::input_parameter< double >::type alphaB(alphaBSEXP);
     Rcpp::traits::input_parameter< double >::type pa(paSEXP);
     Rcpp::traits::input_parameter< double >::type pb(pbSEXP);
-    rcpp_result_gen = Rcpp::wrap(tetraploid_2loci(numpedigrees, max2lines, s, alphaA, alphaB, pa, pb));
+    rcpp_result_gen = Rcpp::wrap(tetraploid_2loci(numloci, max2lines, s, alphaA, alphaB, pa, pb));
+    return rcpp_result_gen;
+END_RCPP
+}
+// more_tetraploid_2loci
+Rcpp::List more_tetraploid_2loci(int numloci, int max2lines, double alphaA, double alphaB, double pa, double pb);
+RcppExport SEXP _AutoCoalR_more_tetraploid_2loci(SEXP numlociSEXP, SEXP max2linesSEXP, SEXP alphaASEXP, SEXP alphaBSEXP, SEXP paSEXP, SEXP pbSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type numloci(numlociSEXP);
+    Rcpp::traits::input_parameter< int >::type max2lines(max2linesSEXP);
+    Rcpp::traits::input_parameter< double >::type alphaA(alphaASEXP);
+    Rcpp::traits::input_parameter< double >::type alphaB(alphaBSEXP);
+    Rcpp::traits::input_parameter< double >::type pa(paSEXP);
+    Rcpp::traits::input_parameter< double >::type pb(pbSEXP);
+    rcpp_result_gen = Rcpp::wrap(more_tetraploid_2loci(numloci, max2lines, alphaA, alphaB, pa, pb));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -73,6 +89,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_AutoCoalR_IBDprobCalc", (DL_FUNC) &_AutoCoalR_IBDprobCalc, 2},
     {"_AutoCoalR_BennettF", (DL_FUNC) &_AutoCoalR_BennettF, 2},
     {"_AutoCoalR_tetraploid_2loci", (DL_FUNC) &_AutoCoalR_tetraploid_2loci, 7},
+    {"_AutoCoalR_more_tetraploid_2loci", (DL_FUNC) &_AutoCoalR_more_tetraploid_2loci, 6},
     {"_AutoCoalR_tetraploid_sfs", (DL_FUNC) &_AutoCoalR_tetraploid_sfs, 6},
     {NULL, NULL, 0}
 };

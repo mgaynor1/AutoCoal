@@ -20,7 +20,7 @@ Code in this repository includes C, C++, R, python, and SLiM.
 
 All C files need to be compiled for use. The exact commands to compile depends on your operating system. 
 
-For macOS, I did the following:
+For macOS, this is how you can compile these files:
 
 ```{bash}
 gcc Coalescence/tetraploidsfs.c -o Coalescence/tetraploidsfs
@@ -81,7 +81,7 @@ return the mean across all pedigrees for locus A and locus B.
 
 #### Parameters:     
 
-- **numpedigrees**: Number of pedigrees to simulate.       
+- **numpedigrees**: Number of loci to simulate.       
 - **max2lines**: Assumed number of 2-line branches at top of tree.    
 - **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
 - **alphaA**: Probability of double reduction at locus A.      
