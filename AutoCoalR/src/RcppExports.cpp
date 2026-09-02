@@ -68,6 +68,21 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// tetraploid_2ibd
+Rcpp::List tetraploid_2ibd(int numloci, int max2lines, double s, double alphaA, double alphaB);
+RcppExport SEXP _AutoCoalR_tetraploid_2ibd(SEXP numlociSEXP, SEXP max2linesSEXP, SEXP sSEXP, SEXP alphaASEXP, SEXP alphaBSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type numloci(numlociSEXP);
+    Rcpp::traits::input_parameter< int >::type max2lines(max2linesSEXP);
+    Rcpp::traits::input_parameter< double >::type s(sSEXP);
+    Rcpp::traits::input_parameter< double >::type alphaA(alphaASEXP);
+    Rcpp::traits::input_parameter< double >::type alphaB(alphaBSEXP);
+    rcpp_result_gen = Rcpp::wrap(tetraploid_2ibd(numloci, max2lines, s, alphaA, alphaB));
+    return rcpp_result_gen;
+END_RCPP
+}
 // tetraploid_sfs
 Rcpp::List tetraploid_sfs(int samplesize, int numpedigrees, int numloci, int max2lines, double s, double alpha);
 RcppExport SEXP _AutoCoalR_tetraploid_sfs(SEXP samplesizeSEXP, SEXP numpedigreesSEXP, SEXP numlociSEXP, SEXP max2linesSEXP, SEXP sSEXP, SEXP alphaSEXP) {
@@ -90,6 +105,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_AutoCoalR_BennettF", (DL_FUNC) &_AutoCoalR_BennettF, 2},
     {"_AutoCoalR_tetraploid_2loci", (DL_FUNC) &_AutoCoalR_tetraploid_2loci, 7},
     {"_AutoCoalR_more_tetraploid_2loci", (DL_FUNC) &_AutoCoalR_more_tetraploid_2loci, 6},
+    {"_AutoCoalR_tetraploid_2ibd", (DL_FUNC) &_AutoCoalR_tetraploid_2ibd, 5},
     {"_AutoCoalR_tetraploid_sfs", (DL_FUNC) &_AutoCoalR_tetraploid_sfs, 6},
     {NULL, NULL, 0}
 };

@@ -85,6 +85,28 @@ more_tetraploid_2loci <- function(numloci, max2lines, alphaA, alphaB, pa, pb) {
     .Call(`_AutoCoalR_more_tetraploid_2loci`, numloci, max2lines, alphaA, alphaB, pa, pb)
 }
 
+#' @title Tetraploid two-locus IBD frequencies
+#' @description Simulate two unlinked loci backwards-in-time for a
+#' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+#' Here, we calculate the frequencies for each IBD state for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
+#'
+#' @param numloci Number of loci to generate.
+#' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.
+#' @param s Probability an individual is produced by self-fertilization. Value may range from 0 to 1, however it cannot be equal to one.
+#' @param alphaA Probability of double reduction at locus A.  Value may range from 0 to 1.
+#' @param alphaB Probability of double reduction at locus B.  Value may range from 0 to 1.
+#' @examples
+#' out <- tetraploid_2ibd(numloci = 1,
+#'                         max2line = 4,
+#'                         s = 0.010000,
+#'                         alphaA = 0.01,
+#'                         alphaB = 0.01)
+#' @returns List of values, including: numloci, max2lines, s, alphaA, alphaB, pa, pb, and DDs.
+#' DDs is a list of three items: meanDvectA, meanDvectB, and meanDDmat.
+tetraploid_2ibd <- function(numloci, max2lines, s, alphaA, alphaB) {
+    .Call(`_AutoCoalR_tetraploid_2ibd`, numloci, max2lines, s, alphaA, alphaB)
+}
+
 #' @title Tetraploid Coalescence Simulation
 #' @description Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
 #' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.

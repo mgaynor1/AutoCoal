@@ -12,6 +12,7 @@ reference:
   - tetraploid_sfs
   - tetraploid_2loci
   - more_tetraploid_2loci
+  - tetraploid_2ibd
 - title: Helper functions
   desc: |
     Functions used to understand the simulations or calculate IBD.
