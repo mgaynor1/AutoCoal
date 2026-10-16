@@ -8,9 +8,8 @@ vignette: >
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
-# Probability of Identity by Descent 
 
-
+# Probability of Identity by Descent
 
 ## Introduction
 
@@ -18,11 +17,11 @@ Here, we look at the five possible patterns of identity by descent in a tetraplo
 
 Though there are 21 ancestral states of a sample with four alleles, only five of these are absorbing states. These states indicate the ancestor of each allele copy, with:
 
-(1) $P_{1,7}$ = four individuals, 1 descendant each.
-(2) $P_{1,14}$ = 3 individuals, with two descendants, one descendant, and one descendant.
-(3) $P_{1,17}$ = 1 individual with three descendants and one individual with one descendant.
-(4) $P_{1,20}$ = 2 individuals with two descendants each.
-(5) $P_{1,21}$ = 1 individual with 4 descendants.
+(1) <img src="../man/figures/4line.png" width="30" height="20"/>$P_{1,7}$ = four individuals, 1 descendant each.
+(2) <img src="../man/figures/34line.png" width="28"/>$P_{1,14}$= 3 individuals, with two descendants, one descendant, and one descendant.
+(3) <img src="../man/figures/2311line.png" width="31"/>$P_{1,17}$ = 1 individual with three descendants and one individual with one descendant.
+(4) <img src="../man/figures/24line.png" width="29" height="20"/>$P_{1,20}$ = 2 individuals with two descendants each.
+(5) <img src="../man/figures/14line.png" height="20"/> $P_{1,21}$ = 1 individual with 4 descendants.
 
 ```{r message=FALSE, warning=FALSE, include=FALSE}
 library(kableExtra)
@@ -32,9 +31,9 @@ library(ggpubr)
 library(AutoCoalR)
 ```
 
-Here we are going to use `IBDprobCalc()` to calculate the probability of IBD with different alpha values (probability of double reduction) and different selfing rates (s). 
+Here we are going to use `IBDprobCalc()` to calculate the probability of IBD with different alpha values (probability of double reduction) and different selfing rates (s).
 
-## Calculate the Probability of IBD 
+## Calculate the Probability of IBD
 
 ```{r message=FALSE, warning=FALSE, include=TRUE}
 ## If alpha is 0 = no double reduction AND selfing rate ranges from 0-1
@@ -62,6 +61,7 @@ p3$V6 <- 1-p3$V1 - p3$V2 - p3$V3 - p3$V4  - p3$V5
 ```
 
 ## Plot the probabilities of IBD
+
 ```{r message=FALSE, warning=FALSE, include=TRUE}
 plot1 <- ggplot(p2)+
       geom_point(mapping = aes(x = s, y = V1), color = "blue") +
@@ -108,10 +108,40 @@ plot2 <- ggplot(p3) +
       theme(title = element_text(size = 8)) +
      scale_x_continuous(limits = c(0.0, 1.0),
                                 breaks = c(0, 0.2, 0.4, 0.6, 0.8, 1.0))
+
 ```
 
 ## Inspect the probabilities of IBD
+
 ```{r message=FALSE, warning=FALSE}
 ggpubr::ggarrange(plot1, plot2, common.legend = TRUE)
 ```
 
+```{r message=FALSE, warning=FALSE, include=TRUE}
+plot3 <- ggplot(p2) +
+      geom_point(mapping = aes(x = s, y = p3$V1-p2$V1, color = "V1")) +
+      geom_line(mapping = aes(x = s, y = p3$V1-p2$V1, color = "V1")) +
+      geom_point(mapping = aes(x = s, y = p3$V2-p2$V2, color = "V2")) +
+      geom_line(mapping = aes(x = s, y = p3$V2-p2$V2, color = "V2")) +
+      geom_point(mapping = aes(x = s, y = p3$V3-p2$V3, color = "V3")) +
+      geom_line(mapping = aes(x = s, y = p3$V3 - p2$V3, color = "V3")) +
+      geom_point(mapping = aes(x = s, y = p3$V4 - p2$V4, color = "V4")) +
+      geom_line(mapping = aes(x = s, y = p3$V4 - p2$V4, color = "V4")) +
+      geom_point(mapping = aes(x = s, y = p3$V5 - p2$V5, color = "V5")) +
+      geom_line(mapping = aes(x = s, y = p3$V5 - p2$V5, color = "V5")) +
+      xlab("Self-fertilization probability, s") +
+      ylab("IBD-pattern frequency") +
+      theme_bw() +
+      scale_color_manual(values = c("V1" = "blue", "V2" = "orange",
+                                    "V3" = "red","V4" = "lightblue", 
+                                    "V5" = "magenta"),
+               labels = c(expression(P["1,7"]),
+                          expression(P["1,14"]),
+                          expression(P["1,17"]),
+                          expression(P["1,20"]),
+                          expression(P["1,21"]))) +
+      labs(color = NULL, title = "alpha = 1/6 verse alpha = 0") +
+      geom_hline(yintercept = 0) +
+      theme(title = element_text(size = 8))
+plot3
+```
