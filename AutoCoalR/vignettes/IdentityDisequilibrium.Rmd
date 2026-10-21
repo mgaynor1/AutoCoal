@@ -19,7 +19,7 @@ resource_files:
 Selfing can result in genotypes at unlinked loci being non-independent. In a diploid, with two unlinked loci A and B, identity disequilibrium can be seen in an excess of homozygote-homozygote and heterozygote-heterozygote genotypes (i.e., excess of AABB, aabb, and AaBb), with a deficiency of homozygote-heterozygote genotypes (i.e., deficiency of AABb, AaBB, aaBb, Aabb). 
 
 
-Here we explore two unlinked loci in a tetraploid with no double reduction. 
+Here we explore two unlinked loci in a tetraploid. 
 
 
 ```{r message=FALSE, warning=FALSE, include=FALSE, eval = TRUE}
@@ -40,7 +40,7 @@ sset <- c(seq(from = 0, to = 0.99, length.out = 100), 1.0)
 ## No Double Reduction - Alpha = 0
 ### Calculate Genotype Frequency for A and B
 
-Assuming a and b alleles are both rare (~1% population frequency), we calculate the joint frequencies and the frequency of each genotype at loci A and B for selfing rates between 0 and 1. 
+Assuming a and b alleles are both rare (~1% population frequency), we calculate the joint frequencies and the frequency of each genotype at locus A and at locus B for selfing rates between 0 and 1. 
 
 ```{r  message=FALSE, warning=FALSE, include = TRUE, eval=FALSE}
 sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
@@ -66,7 +66,7 @@ for(i in 1:length(sset)){
 
 ### Format
 
-Here we are converting the simulations into a plotable format and calculating excess/deficiency. Here, we calculate the log ratio of observed joint frequency to the expected frequency under independence. 
+Here we are converting the simulations into a plotable format and calculating excess/deficiency. We calculate the log ratio of observed joint frequency to the expected frequency under independence. 
 
 ```{r message=FALSE, warning=FALSE, include = TRUE}
 keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
@@ -157,9 +157,10 @@ Simplified:
 
 ## Impact of Double Reduction 
 
-### 1 > Alpha > 0 
-#### Calculate Genotype Frequency for A and B 
-```{r  message=FALSE, warning=FALSE, include = TRUE, eval=FALSE}
+There are many ways to investigate these values. Here we show the impact of double reduction past the theoritical maximum. 
+
+
+```{r eval=FALSE, message=FALSE, warning=FALSE, include=FALSE}
 sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
 avals <- c(1/24, 1/12, 1/8, 1/6)
 allddA <- list(c(),c(), c(),c() )
@@ -183,9 +184,8 @@ for(j in 1:length(avals)){
 }
 
 ```
-#### Format
 
-```{r}
+```{r message=FALSE, warning=FALSE, include=FALSE}
 keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
 keyB <- c("BBBB", "BBBb", "BBbb", "Bbbb", "bbbb")
 fillme <- list(c(),c(), c(),c() )
@@ -237,8 +237,8 @@ ALLalph$Column <- factor(ALLalph$Column, levels =  c("BBBB", "BBBb",
 ```
 
 
-#### Plot
-```{r message=FALSE, warning=FALSE, include = TRUE}
+
+```{r  message=FALSE, warning=FALSE, include=FALSE}
 ALLalph1 <- ALLalph[which(ALLalph$alpha == (unique(ALLalph$alpha))[1]), ]
 ALLalph2 <- ALLalph[which(ALLalph$alpha == (unique(ALLalph$alpha))[2]), ]
 ALLalph3 <- ALLalph[which(ALLalph$alpha ==  (unique(ALLalph$alpha))[3]), ]
@@ -305,17 +305,10 @@ excessplota4 <- ggplot(ALLalph4, aes(x = s, y = pme)) +
 ```
 
 
-```{r message=FALSE, warning=FALSE, include = TRUE}
-excessplota1
-excessplota2
-excessplota3
-excessplota4
-```
 
 
-### Alpha = 1
-#### Calculate Genotype Frequency for A and B
-```{r  message=FALSE, warning=FALSE, include = TRUE, eval=FALSE}
+
+```{r  message=FALSE, warning=FALSE, include = FALSE, eval=FALSE}
 sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
 dd1A <- c()
 dd1B <- c()
@@ -337,9 +330,9 @@ for(i in 1:length(sset)){
 
 ```
 
-#### Format and Plot
 
-```{r message=FALSE, warning=FALSE}
+
+```{r message=FALSE, warning=FALSE, include=FALSE}
 keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
 keyB <- c("BBBB", "BBBb", "BBbb", "Bbbb", "bbbb")
 fillme <- c()
@@ -392,7 +385,7 @@ excessplota5 <- ggplot(ALLa0, aes(x = s, y = pme)) +
               theme(legend.position = "none") +
               theme(text = element_text(size = 8)) +
    labs(title="alpha = 1")
-excessplota5
+
 ```
 
 
@@ -400,7 +393,7 @@ excessplota5
 
 ### Plot - 6 Alpha Values
 
-```{r message=FALSE, warning=FALSE}
+```{r echo=FALSE, message=FALSE, warning=FALSE}
 ALL$alpha <- 0 
 ALLa0$alpha <- 1.0
 combo <- rbind(ALL, ALLalph, ALLa0)
@@ -427,7 +420,7 @@ ggplot(combo, aes(x = s, y = pme,
 
 ### GIF - Covariance
 
-Here we plot the covariance P(X_A, X_B)-P(X_A)P(X_B). 
+Here we plot the covariance $P(X_A, X_B)-P(X_A)P(X_B)$. 
 
 <img src="../man/figures/gganimate-covar4alphacolor.gif"/>
 

@@ -2,7 +2,7 @@
 % Please edit documentation in R/RcppExports.R
 \name{more_tetraploid_2loci}
 \alias{more_tetraploid_2loci}
-\title{More tetraploid two-locus genotype frequencies}
+\title{Tetraploid two-locus genotype frequencies across 101 selfing rates}
 \usage{
 more_tetraploid_2loci(numloci, max2lines, alphaA, alphaB, pa, pb)
 }
@@ -27,7 +27,7 @@ DDs is a list of three items: meanDvectA, meanDvectB, meanDDmat, and svec.
 Simulate two unlinked loci backwards-in-time for a
 population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
 See \code{tetraploid_sfs()} for more information on the simulation.
-Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
+Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B for 101 selfing rates.
 }
 \examples{
 out <- more_tetraploid_2loci(numloci = 1,

@@ -5,7 +5,7 @@
 The calculated site frequency spectrum (SFS) is the sum of the branch
 length (, time since the ancestor node) with a number of descendants.
 Here, the conditional SFS is conditional on the population pedigree and
-marginal SFS is across all pedigrees.
+marginal SFS is averaged across all pedigrees.
 
 Here we are using the
 [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)

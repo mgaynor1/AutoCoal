@@ -24,6 +24,7 @@ articles:
 - title: AutoCoal
   navbar: ~
   contents:
+  - TMRCA
   - IdentityByDecent
   - Introduction2SFS
   - IdentityDisequilibrium

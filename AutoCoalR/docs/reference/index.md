@@ -9,7 +9,7 @@ Simulate site frequency spectrums and genotype frequencies.
 - [`tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_2loci.md)
   : Tetraploid two-locus genotype frequencies
 - [`more_tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/more_tetraploid_2loci.md)
-  : More tetraploid two-locus genotype frequencies
+  : Tetraploid two-locus genotype frequencies across 101 selfing rates
 - [`tetraploid_2ibd()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_2ibd.md)
   : Tetraploid two-locus IBD frequencies
 

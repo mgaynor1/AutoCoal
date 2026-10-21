@@ -512,11 +512,11 @@ Rcpp::List tetraploid_2loci(int numloci,
 }
 
 
-//' @title More tetraploid two-locus genotype frequencies
+//' @title Tetraploid two-locus genotype frequencies across 101 selfing rates
 //' @description Simulate two unlinked loci backwards-in-time for a
 //' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
 //' See `tetraploid_sfs()` for more information on the simulation.
-//' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
+//' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B for 101 selfing rates.
 //'
 //' @param numloci Number of loci to generate.
 //' @param max2line Assumed number of 2-line branches at top of tree. In our manuscript, this value is equal to 2^r.

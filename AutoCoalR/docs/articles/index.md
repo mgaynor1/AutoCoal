@@ -2,6 +2,10 @@
 
 ### AutoCoal
 
+- [TMRCA](http://mlgaynor.com/AutoCoal/articles/TMRCA.md):
+
+  Learn more about the time to most recent common ancestor.
+
 - [IdentityByDecent](http://mlgaynor.com/AutoCoal/articles/IdentityByDecent.md):
 
   Learn more about the five probabilities of IBD

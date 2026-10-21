@@ -1,4 +1,4 @@
-# More tetraploid two-locus genotype frequencies
+# Tetraploid two-locus genotype frequencies across 101 selfing rates
 
 Simulate two unlinked loci backwards-in-time for a population of
 tetraploids with tetrasomic inheritance, mixed mating (outcrossing and
@@ -6,7 +6,7 @@ selfing), and double reduction. See
 [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
 for more information on the simulation. Here, we calculate the genotype
 frequencies for two biallelic loci and return the mean across all
-pedigrees for locus A and locus B.
+pedigrees for locus A and locus B for 101 selfing rates.
 
 ## Usage
 
