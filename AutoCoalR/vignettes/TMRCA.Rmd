@@ -34,13 +34,17 @@ for(s in 1:length(sset)){
 Fout <- do.call(rbind, Fout)
 Faout <- do.call(rbind, Faout)
 
-par(mfrow = c(2, 2))
+par(mfrow = c(1, 2))
 plot(x = sset, y = Fout, xlab = "Selfing Rate", ylab = "F", ylim = c(0,1))
 plot(x = sset, y = Faout, ylim = c(0,1), xlab = "Double Reduction", ylab = "F")
+```
+```{r}
 
+par(mfrow = c(1, 2))
 plot(x = sset, y = Fout,xlim = c(0, 1/6), xlab = "Selfing Rate", ylab = "F", ylim = c(0,1))
 plot(x = sset, y = Faout, xlim = c(0, 1/6), ylim = c(0,1), xlab = "Double Reduction", ylab = "F")
 ```
+
 
 ## Effective Population Size
 
@@ -52,10 +56,14 @@ Note, we show these plots between 0 and 1/6 as  $\alpha$ theoritical maximum is 
 FoutNE <- ((4*1000000)/(1 + (3*Fout)))
 FaoutNE <- ((4*1000000)/(1 + (3*Faout)))
 
-par(mfrow = c(2, 2))
-plot(x = sset, y = FoutNE, xlab = "Selfing Rate", ylab = "Effective Population Size")
-plot(x = sset, y = FaoutNE, xlab = "Double Reduction", ylab = "Effective Population Size")
+par(mfrow = c(1, 2))
+plot(x = sset, y = FoutNE, xlab = "Selfing Rate", ylab = "Effective Population Size",ylim= c(1000000, 4000000))
+plot(x = sset, y = FaoutNE, xlab = "Double Reduction", ylab = "Effective Population Size", ylim= c(1000000, 4000000))
+```
 
-plot(x = sset, y = FoutNE, xlim = c(0, 1/6), xlab = "Selfing Rate", ylab = "Effective Population Size")
-plot(x = sset, y = FaoutNE, xlim = c(0, 1/6), xlab = "Double Reduction", ylab = "Effective Population Size")
+
+```{r}
+par(mfrow = c(1, 2))
+plot(x = sset, y = FoutNE, xlim = c(0, 1/6), ylim= c(1000000, 4000000), xlab = "Selfing Rate", ylab = "Effective Population Size")
+plot(x = sset, y = FaoutNE, xlim = c(0, 1/6),ylim= c(1000000, 4000000),  xlab = "Double Reduction", ylab = "Effective Population Size")
 ```

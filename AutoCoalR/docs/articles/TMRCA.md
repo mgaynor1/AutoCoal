@@ -31,15 +31,20 @@ for(s in 1:length(sset)){
 Fout <- do.call(rbind, Fout)
 Faout <- do.call(rbind, Faout)
 
-par(mfrow = c(2, 2))
+par(mfrow = c(1, 2))
 plot(x = sset, y = Fout, xlab = "Selfing Rate", ylab = "F", ylim = c(0,1))
 plot(x = sset, y = Faout, ylim = c(0,1), xlab = "Double Reduction", ylab = "F")
+```
 
+![](TMRCA_files/figure-html/unnamed-chunk-2-1.png)
+
+``` r
+par(mfrow = c(1, 2))
 plot(x = sset, y = Fout,xlim = c(0, 1/6), xlab = "Selfing Rate", ylab = "F", ylim = c(0,1))
 plot(x = sset, y = Faout, xlim = c(0, 1/6), ylim = c(0,1), xlab = "Double Reduction", ylab = "F")
 ```
 
-![](TMRCA_files/figure-html/unnamed-chunk-2-1.png)
+![](TMRCA_files/figure-html/unnamed-chunk-3-1.png)
 
 ## Effective Population Size
 
@@ -53,12 +58,17 @@ maximum is 1/6.
 FoutNE <- ((4*1000000)/(1 + (3*Fout)))
 FaoutNE <- ((4*1000000)/(1 + (3*Faout)))
 
-par(mfrow = c(2, 2))
-plot(x = sset, y = FoutNE, xlab = "Selfing Rate", ylab = "Effective Population Size")
-plot(x = sset, y = FaoutNE, xlab = "Double Reduction", ylab = "Effective Population Size")
-
-plot(x = sset, y = FoutNE, xlim = c(0, 1/6), xlab = "Selfing Rate", ylab = "Effective Population Size")
-plot(x = sset, y = FaoutNE, xlim = c(0, 1/6), xlab = "Double Reduction", ylab = "Effective Population Size")
+par(mfrow = c(1, 2))
+plot(x = sset, y = FoutNE, xlab = "Selfing Rate", ylab = "Effective Population Size",ylim= c(1000000, 4000000))
+plot(x = sset, y = FaoutNE, xlab = "Double Reduction", ylab = "Effective Population Size", ylim= c(1000000, 4000000))
 ```
 
-![](TMRCA_files/figure-html/unnamed-chunk-3-1.png)
+![](TMRCA_files/figure-html/unnamed-chunk-4-1.png)
+
+``` r
+par(mfrow = c(1, 2))
+plot(x = sset, y = FoutNE, xlim = c(0, 1/6), ylim= c(1000000, 4000000), xlab = "Selfing Rate", ylab = "Effective Population Size")
+plot(x = sset, y = FaoutNE, xlim = c(0, 1/6),ylim= c(1000000, 4000000),  xlab = "Double Reduction", ylab = "Effective Population Size")
+```
+
+![](TMRCA_files/figure-html/unnamed-chunk-5-1.png)
