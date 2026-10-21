@@ -12,13 +12,16 @@ Though there are 21 ancestral states of a sample with four alleles, only
 five of these are absorbing states. These states indicate the ancestor
 of each allele copy, with:
 
-1.  $`P_{1,7}`$ = four individuals, 1 descendant each.
-2.  $`P_{1,14}`$ = 3 individuals, with two descendants, one descendant,
-    and one descendant.
-3.  $`P_{1,17}`$ = 1 individual with three descendants and one
-    individual with one descendant.
-4.  $`P_{1,20}`$ = 2 individuals with two descendants each.
-5.  $`P_{1,21}`$ = 1 individual with 4 descendants.
+1.  ![](../reference/figures/4line.png)$`P_{1,7}`$ = four individuals, 1
+    descendant each.
+2.  ![](../reference/figures/34line.png)$`P_{1,14}`$= 3 individuals,
+    with two descendants, one descendant, and one descendant.
+3.  ![](../reference/figures/2311line.png)$`P_{1,17}`$ = 1 individual
+    with three descendants and one individual with one descendant.
+4.  ![](../reference/figures/24line.png)$`P_{1,20}`$ = 2 individuals
+    with two descendants each.
+5.  ![](../reference/figures/14line.png)$`P_{1,21}`$ = 1 individual with
+    4 descendants.
 
 Here we are going to use
 [`IBDprobCalc()`](http://mlgaynor.com/AutoCoal/reference/IBDprobCalc.md)
@@ -109,3 +112,44 @@ ggpubr::ggarrange(plot1, plot2, common.legend = TRUE)
 ```
 
 ![](IdentityByDecent_files/figure-html/unnamed-chunk-4-1.png)
+
+### Compare alpha values
+
+Here, we look at the difference beteween $`\alpha = 1/6`$ and
+$`\alpha = 0`$.
+
+``` r
+plot3 <- ggplot(p2) +
+      geom_point(mapping = aes(x = s, y = p3$V1-p2$V1, color = "V1")) +
+      geom_line(mapping = aes(x = s, y = p3$V1-p2$V1, color = "V1")) +
+      geom_point(mapping = aes(x = s, y = p3$V2-p2$V2, color = "V2")) +
+      geom_line(mapping = aes(x = s, y = p3$V2-p2$V2, color = "V2")) +
+      geom_point(mapping = aes(x = s, y = p3$V3-p2$V3, color = "V3")) +
+      geom_line(mapping = aes(x = s, y = p3$V3 - p2$V3, color = "V3")) +
+      geom_point(mapping = aes(x = s, y = p3$V4 - p2$V4, color = "V4")) +
+      geom_line(mapping = aes(x = s, y = p3$V4 - p2$V4, color = "V4")) +
+      geom_point(mapping = aes(x = s, y = p3$V5 - p2$V5, color = "V5")) +
+      geom_line(mapping = aes(x = s, y = p3$V5 - p2$V5, color = "V5")) +
+      xlab("Self-fertilization probability, s") +
+      ylab("IBD-pattern frequency") +
+      theme_bw() +
+      scale_color_manual(values = c("V1" = "blue", "V2" = "orange",
+                                    "V3" = "red","V4" = "lightblue", 
+                                    "V5" = "magenta"),
+               labels = c(expression(P["1,7"]),
+                          expression(P["1,14"]),
+                          expression(P["1,17"]),
+                          expression(P["1,20"]),
+                          expression(P["1,21"]))) +
+      labs(color = NULL, title = "alpha = 1/6 verse alpha = 0") +
+      geom_hline(yintercept = 0) +
+      theme(title = element_text(size = 8))
+plot3
+```
+
+![](IdentityByDecent_files/figure-html/unnamed-chunk-5-1.png)
+
+We see that ![](../reference/figures/4line.png) is smaller when
+$`\alpha = 1/6`$ compared to $`\alpha = 0`$, except when selfing rate is
+high. At s \< 0.5, we see excess ![](../reference/figures/34line.png),
+however when s \> 0.5 there is a deficit of this IBD.
