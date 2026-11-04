@@ -7,6 +7,7 @@
 [Coalescence Folder](#coalescence)  
 	[tetraploidsfs](#tetraploidsfs)  
 	[tetraploid2loci](#tetraploid2loci)  
+[Mathmatica](#mathmatica)     
 [AutoCoalR Folder](#autocoalr)     
 [SLiM Folder](#slim)     
   
@@ -118,6 +119,10 @@ Coalescence/tetraploid2loci 1 4 0.5 0 0.01 0.5 0.5 outfilename
 	- **meanDDsAB**: Average of frequency of genotype A times frequency of genotype B for each selfing rate. 
 
 	
+## Mathmatica
+This folder includes supplemental code for 2lineprocess.nb, 4lineprocess.nb, and autotetraploidIBDmarg.nb.
+
+
 ## AutoCoalR     
 
 ```{bash}
