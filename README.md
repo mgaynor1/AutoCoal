@@ -3,19 +3,20 @@
 ## Table of Contents
 
 
-[Overview](#overview)     
-[Coalescence Folder](#coalescence)  
-	[tetraploidsfs](#tetraploidsfs)  
-	[tetraploid2loci](#tetraploid2loci)  
-[Mathmatica](#mathmatica)     
-[AutoCoalR Folder](#autocoalr)     
-[SLiM Folder](#slim)     
+-   [Overview](#overview)     
+-   [Coalescence](#coalescence)
+ 	- [tetraploidsfs](#tetraploidsfs)
+	- [tetraploid2loci](#tetraploid2loci)
+ 	- [associated_code](#associatedcode)     
+- 	[AutoCoalR Folder](#autocoalr)     
+-	[SLiM Folder](#slim)     
   
 
 ## Overview 
-This repository contains code related to Gaynor, Conover, and Wakeley. 
+This repository contains code related to Gaynor, Conover, Wakeley (2026). This work aimed to build new models for autotetraploid species with tetrasomic inheritance, allowing for various rates of double reduction and partial-selfing. For all models, we assume constant population size, no selection,
+non-overlapping generations, possible selfing and otherwise random mating.
 
-Code in this repository includes C, C++, R, python, and SLiM.
+Code in this repository includes C, Mathematica, C++, R, python, and SLiM.
 
 ## Coalescence
 
@@ -28,14 +29,12 @@ gcc Coalescence/tetraploidsfs.c -o Coalescence/tetraploidsfs
 gcc Coalescence/tetraploid2loci.c -o Coalescence/tetraploid_2loci
 ```
 
-
 ### tetraploidsfs
 
 This is compiled C code that can be used to simulate backwards-in-time conditional 
-and marginal site frequency spectrums (SFS) for a population of tetraploids with 
+and marginal site frequency spectrum (SFS) for a population of tetraploids with 
 mixed mating (outcrossing and selfing) and double reduction. 
 
-Generations are non-overlapping and mixed-mating follows a Wright-Fisher model.
 Here we include both recent ancestries conditional of the 
 population pedigree (2-line process) and deep ancestry (4-line process).
 Mutation and selection are not included in this model. 
@@ -75,9 +74,7 @@ Coalescence/tetraploidsfs 100 10 1000 4 0.5 0.01 simulationout.txt
 
 
 ### tetraploid2loci       
-This is compiled C code that can be used to simulate two unlinked loci.   
-
-Here, we calculate the genotype frequencies for two biallelic loci and 
+This is compiled C code that can be used to simulate two unlinked loci.  Here, we calculate the genotype frequencies for two biallelic loci and 
 return the mean across all pedigrees for locus A and locus B.
 
 #### Parameters:     
@@ -119,11 +116,17 @@ Coalescence/tetraploid2loci 1 4 0.5 0 0.01 0.5 0.5 outfilename
 	- **meanDDsAB**: Average of frequency of genotype A times frequency of genotype B for each selfing rate. 
 
 	
-## Mathmatica
-This folder includes supplemental code for 2lineprocess.nb, 4lineprocess.nb, and autotetraploidIBDmarg.nb.
+### AssociatedCode
+This folder includes supplemental code for 2lineprocess.nb, 4lineprocess.nb, and autotetraploidIBDmarg.nb. As described in-text:
+
+- **2lineprocess.nb** and **4lineprocess.nb** describe how we calculated the probabilities of the five possible patterns of IBD for an individual given the pedigree.
+- **autotetraploidIBDmarg.nb** describes equations 19 through 20, and relate these results to that of Haldane (1930), Bennett (1968), and Geiringer (1949). 
 
 
-## AutoCoalR     
+## AutoCoalR    
+
+This folder contains C++ and R code that recreates the above C code. See more here: mlgaynor.com/AutoCoal/
+
 
 ```{bash}
 install.packages("remotes")
