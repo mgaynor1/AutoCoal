@@ -9,7 +9,8 @@
 	- [tetraploid2loci](#tetraploid2loci)
  	- [associated_code](#associatedcode)     
 - 	[AutoCoalR Folder](#autocoalr)     
--	[SLiM Folder](#slim)     
+-	[SLiM Folder](#slim)
+-	[Reference](#reference)   
   
 
 ## Overview 
@@ -40,7 +41,7 @@ population pedigree (2-line process) and deep ancestry (4-line process).
 Mutation and selection are not included in this model. 
 
 The output includes a site frequency spectrum that represents the sum of 
-the branch length (\textit{i.e.}, time since the ancestor node) with a number of
+the branch length (*i.e.*, time since the ancestor node) with a number of
 descendants. Here, the conditional SFS is conditional on the population pedigree 
 and the marginal SFS is across all pedigrees
 
@@ -49,7 +50,7 @@ and the marginal SFS is across all pedigrees
 - **samplesize**: Sample size (n), or the number of autotetraploid individual to sample from the population (N). Here we assume N, or population size, has gone to infinity.
 - **numpedigrees**: Number of pedigrees to simulate. One conditional SFS will be simulated for each pedigree.      
 - **numloci**:Number of gene genealogies to generate given each pedigree. For each locus, we assume each individual has four alleles.       
-- **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, this value is equivalent to \eqn{2^r}.      
+- **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, this value is equivalent to 2^r .      
 - **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
 - **alpha**: Probability of double reduction.      
 - **outfile**: where to store the output.      
@@ -134,3 +135,9 @@ remotes::install_github("mgaynor1/AutoCoal", subdir = "AutoCoalR")
 ```
 
 ## SLiM     
+
+
+## Reference
+
+Gaynor ML, Conover JL, and Wakeley J. 2026. Patterns of coalescence and genetic variation in autotetraploid species conditional on the population pedigree. *In Prep.*
+
