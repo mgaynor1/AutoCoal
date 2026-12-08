@@ -126,7 +126,7 @@ This folder includes supplemental code for 2lineprocess.nb, 4lineprocess.nb, and
 
 ## AutoCoalR    
 
-This folder contains C++ and R code that recreates the above C code. See more here: mlgaynor.com/AutoCoal/
+This folder contains C++ and R code that recreates the above C code. See more here: [mlgaynor.com/AutoCoal/](https://mlgaynor.com/AutoCoal/)
 
 
 ```{bash}
