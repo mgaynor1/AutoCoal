@@ -3,5 +3,5 @@
 .RData
 .Ruserdata
 .DS_Store
-.so
-.o
+AutoCoalR/src/*.so
+AutoCoalR/src/*.o
