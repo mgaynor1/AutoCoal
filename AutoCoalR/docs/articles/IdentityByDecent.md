@@ -31,6 +31,7 @@ to calculate the probability of IBD with different alpha values
 ### Calculate the Probability of IBD
 
 ``` r
+
 ## If alpha is 0 = no double reduction AND selfing rate ranges from 0-1
 a <- 0
 s <- seq(from = 0, to = 1, by = 0.1)
@@ -58,6 +59,7 @@ p3$V6 <- 1-p3$V1 - p3$V2 - p3$V3 - p3$V4  - p3$V5
 ### Plot the probabilities of IBD
 
 ``` r
+
 plot1 <- ggplot(p2)+
       geom_point(mapping = aes(x = s, y = V1), color = "blue") +
       geom_line(mapping = aes(x = s, y = V1), col = "blue") +
@@ -108,6 +110,7 @@ plot2 <- ggplot(p3) +
 ### Inspect the probabilities of IBD
 
 ``` r
+
 ggpubr::ggarrange(plot1, plot2, common.legend = TRUE)
 ```
 
@@ -119,6 +122,7 @@ Here, we look at the difference beteween $`\alpha = 1/6`$ and
 $`\alpha = 0`$.
 
 ``` r
+
 plot3 <- ggplot(p2) +
       geom_point(mapping = aes(x = s, y = p3$V1-p2$V1, color = "V1")) +
       geom_line(mapping = aes(x = s, y = p3$V1-p2$V1, color = "V1")) +

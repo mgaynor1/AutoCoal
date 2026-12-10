@@ -2,7 +2,7 @@
 % Please edit documentation in R/RcppExports.R
 \name{IBDprobCalc}
 \alias{IBDprobCalc}
-\title{Identity by Decent Probability Calculation}
+\title{Identity by decent probability calculation}
 \usage{
 IBDprobCalc(s, a)
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/plotSFS.R
 \name{plotSFS}
 \alias{plotSFS}
-\title{Plot Site Frequency Spectrum}
+\title{Plot site-frequency spectra}
 \usage{
 plotSFS(out, nset = NA)
 }
@@ -12,10 +12,10 @@ plotSFS(out, nset = NA)
 \item{nset}{A sample size lower than your set samplesize.}
 }
 \value{
-Site frequency spectrum (SFS) with the marginal SFS in black and the conditional SFS for each pedigree in multiple colors.
+Site-frequency spectra (SFS) with the marginal SFS in black and the conditional SFS for each pedigree in multiple colors.
 }
 \description{
-Plot Site Frequency Spectrum
+Plot site-frequency spectra
 }
 \examples{
 # example code

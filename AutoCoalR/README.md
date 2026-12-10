@@ -18,8 +18,8 @@ remotes::install_github("mgaynor1/AutoCoal", subdir = "AutoCoalR")
 
 ## Learn More
  
-- [Time to Most Recent Common Ancestor](http://mlgaynor.com/AutoCoal/articles/TMRCA.html)
-- [Identity by Decent](https://mlgaynor.com/AutoCoal/articles/IdentityByDecent.html)
-- [Site Frequency Spectrums](https://mlgaynor.com/AutoCoal/articles/Introduction2SFS.html)
-- [Identity Disequilibrium](https://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.html)
+- [Time to most recent common ancestor](http://mlgaynor.com/AutoCoal/articles/TMRCA.html)
+- [Identity by decent](https://mlgaynor.com/AutoCoal/articles/IdentityByDecent.html)
+- [Site-frequency spectra](https://mlgaynor.com/AutoCoal/articles/IntroductionToSFS.html)
+- [Identity disequilibrium](https://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.html)
 

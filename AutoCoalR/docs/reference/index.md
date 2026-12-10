@@ -2,10 +2,10 @@
 
 ## Simulating autotetraploids
 
-Simulate site frequency spectrums and genotype frequencies.
+Simulate site-frequency spectra and genotype frequencies.
 
 - [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
-  : Tetraploid Coalescence Simulation
+  : Tetraploid site-frequency spectra
 - [`tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_2loci.md)
   : Tetraploid two-locus genotype frequencies
 - [`more_tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/more_tetraploid_2loci.md)
@@ -18,8 +18,8 @@ Simulate site frequency spectrums and genotype frequencies.
 Functions used to understand the simulations or calculate IBD.
 
 - [`IBDprobCalc()`](http://mlgaynor.com/AutoCoal/reference/IBDprobCalc.md)
-  : Identity by Decent Probability Calculation
+  : Identity by decent probability calculation
 - [`BennettF()`](http://mlgaynor.com/AutoCoal/reference/BennettF.md) :
-  Bennett's F Calculation
+  Bennett's F calculation
 - [`plotSFS()`](http://mlgaynor.com/AutoCoal/reference/plotSFS.md) :
-  Plot Site Frequency Spectrum
+  Plot site-frequency spectra

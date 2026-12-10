@@ -7,7 +7,7 @@ template:
 reference:
 - title: Simulating autotetraploids
   desc: |
-    Simulate site frequency spectrums and genotype frequencies.
+    Simulate site-frequency spectra and genotype frequencies.
   contents:
   - tetraploid_sfs
   - tetraploid_2loci
@@ -26,7 +26,7 @@ articles:
   contents:
   - TMRCA
   - IdentityByDecent
-  - Introduction2SFS
+  - IntroductionToSFS
   - IdentityDisequilibrium
 navbar:
   structure:

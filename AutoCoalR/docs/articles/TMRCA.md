@@ -19,6 +19,7 @@ Note, we show these plots between 0 and 1/6 as $`\alpha`$ theoritical
 maximum is 1/6.
 
 ``` r
+
 Fout <- list()
 Faout <- list()
 sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
@@ -39,6 +40,7 @@ plot(x = sset, y = Faout, ylim = c(0,1), xlab = "Double Reduction", ylab = "F")
 ![](TMRCA_files/figure-html/unnamed-chunk-2-1.png)
 
 ``` r
+
 par(mfrow = c(1, 2))
 plot(x = sset, y = Fout,xlim = c(0, 1/6), xlab = "Selfing Rate", ylab = "F", ylim = c(0,1))
 plot(x = sset, y = Faout, xlim = c(0, 1/6), ylim = c(0,1), xlab = "Double Reduction", ylab = "F")
@@ -55,6 +57,7 @@ Note, we show these plots between 0 and 1/6 as $`\alpha`$ theoritical
 maximum is 1/6.
 
 ``` r
+
 FoutNE <- ((4*1000000)/(1 + (3*Fout)))
 FaoutNE <- ((4*1000000)/(1 + (3*Faout)))
 
@@ -66,6 +69,7 @@ plot(x = sset, y = FaoutNE, xlab = "Double Reduction", ylab = "Effective Populat
 ![](TMRCA_files/figure-html/unnamed-chunk-4-1.png)
 
 ``` r
+
 par(mfrow = c(1, 2))
 plot(x = sset, y = FoutNE, xlim = c(0, 1/6), ylim= c(1000000, 4000000), xlab = "Selfing Rate", ylab = "Effective Population Size")
 plot(x = sset, y = FaoutNE, xlim = c(0, 1/6),ylim= c(1000000, 4000000),  xlab = "Double Reduction", ylab = "Effective Population Size")

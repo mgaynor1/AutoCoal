@@ -33,14 +33,14 @@ gcc Coalescence/tetraploid2loci.c -o Coalescence/tetraploid_2loci
 ### tetraploidsfs
 
 This is compiled C code that can be used to simulate backwards-in-time conditional 
-and marginal site frequency spectrum (SFS) for a population of tetraploids with 
+and marginal site-frequency spectrum (SFS) for a population of tetraploids with 
 partial selfing and double reduction. 
 
 Here we include both recent ancestries conditional of the 
 population pedigree (2-line process) and deep ancestry (4-line process).
 Mutation and selection are not included in this model. 
 
-The output includes a site frequency spectrum that represents the sum of 
+The output includes a site-frequency spectrum that represents the sum of 
 the branch length (*i.e.*, time since the ancestor node) with a number of
 descendants. Here, the conditional SFS is conditional on the population pedigree 
 and the marginal SFS is across all pedigrees

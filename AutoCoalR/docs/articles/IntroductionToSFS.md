@@ -1,36 +1,24 @@
----
-title: "Introduction2SFS"
-output: rmarkdown::html_vignette
-description: >
-  Learn more about generating and intrepreting site frequency spectrums (SFS).
-vignette: >
-  %\VignetteIndexEntry{Introduction2SFS}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
-resource_files:
-  - ../data/out.rds
+# IntroductionToSFS
 
----
+## Site-Frequency Spectrum - Introduction
 
-# Site Frequency Spectrum - Introduction
+The calculated site-frequency spectrum (SFS) is the sum of the branch
+length (, time since the ancestor node) with a number of descendants.
+Here, the conditional SFS is conditional on the population pedigree and
+marginal SFS is averaged across all pedigrees.
 
-The calculated site frequency spectrum (SFS) is the sum of the branch length (\italic{i.e.}, time since the ancestor node) with a number of descendants.  Here, the conditional SFS is conditional on the population pedigree and marginal SFS is averaged across all pedigrees.
+Here we are using the
+[`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
+function to create SFS.
 
-Here we are using the `tetraploid_sfs()` function to create SFS. 
+### Generate the SFS
 
-```{r message=FALSE, warning=FALSE, include=FALSE, eval = TRUE}
-library(kableExtra)
-library(dplyr)
-library(ggplot2)
-library(ggpubr)
-library(AutoCoalR)
-load("../data/out.rds")
-```
+Simulate backwards-in-time conditional and marginal site-frequency
+spectrums (SFS) for a population of tetraploids with tetrasomic
+inheritance, partial-selfing, and double reduction.
 
-## Generate the SFS
-Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a population of tetraploids with tetrasomic inheritance, partial-selfing, and double reduction.
+``` r
 
-```{r  message=FALSE, warning=FALSE, include = TRUE, eval=FALSE}
 outA <- tetraploid_sfs(samplesize = 5, # n = 5
                       numpedigrees =  5,
                       numloci = 10^6, 
@@ -39,9 +27,10 @@ outA <- tetraploid_sfs(samplesize = 5, # n = 5
                       alpha = 1/6)
 ```
 
-## Plot the SFS
+### Plot the SFS
 
-```{r message=FALSE, warning=FALSE, include = TRUE}
+``` r
+
 ## Step 1: Format to plot
 expectedSFS <- as.data.frame(do.call(cbind, outA$SFSs))
 marginalSFS <- as.data.frame(outA$margSFS)
@@ -86,10 +75,14 @@ plotA <- ggplot() +
 plotA
 ```
 
-## Repeat for Additional Parameters
+![](IntroductionToSFS_files/figure-html/unnamed-chunk-3-1.png)
 
-### Generate the SFS
-```{r message=FALSE, warning=FALSE, include=TRUE, eval=FALSE}
+### Repeat for Additional Parameters
+
+#### Generate the SFS
+
+``` r
+
 outB <- tetraploid_sfs(samplesize = 5,
                       numpedigrees =  5, 
                       numloci = 10^6, 
@@ -122,8 +115,10 @@ outF <- tetraploid_sfs(samplesize = 100,
                       alpha = 1/6 )
 ```
 
-### Format the SFS and Plot
-```{r}
+#### Format the SFS and Plot
+
+``` r
+
 ## Step 1: Format to plot + Step 2: Plot
 plotB <- plotSFS(outB) + theme(legend.position="none")
 plotC <- plotSFS(outC) + theme(legend.position="none")
@@ -132,11 +127,13 @@ plotE <- plotSFS(outE, nset = 5) + theme(legend.position="none")
 plotF <- plotSFS(outF, nset = 5) + theme(legend.position="none")
 ```
 
-## Plot All SFS
-```{r message=FALSE, warning=FALSE}
+### Plot All SFS
+
+``` r
+
 ggpubr::ggarrange(plotA,plotB, plotC, plotD, plotE, plotF, 
                   nrow = 2,ncol = 3, 
                   labels = c("A", "B", "C", "D", "E", "F"))
 ```
 
-
+![](IntroductionToSFS_files/figure-html/unnamed-chunk-6-1.png)

@@ -2,7 +2,7 @@
 % Please edit documentation in R/RcppExports.R
 \name{BennettF}
 \alias{BennettF}
-\title{Bennett's F Calculation}
+\title{Bennett's F calculation}
 \usage{
 BennettF(s, a)
 }

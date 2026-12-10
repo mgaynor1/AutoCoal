@@ -20,6 +20,7 @@ calculate the joint frequencies and the frequency of each genotype at
 locus A and at locus B for selfing rates between 0 and 1.
 
 ``` r
+
 sset <- round(c(seq(from = 0.000000, to = 0.990000, length.out = 100), 1.000000), digits = 6)
 ddA <- c()
 ddB <- c()
@@ -47,6 +48,7 @@ calculating excess/deficiency. We calculate the log ratio of observed
 joint frequency to the expected frequency under independence.
 
 ``` r
+
 keyA <-  c("AAAA", "AAAa","AAaa", "Aaaa", "aaaa")
 keyB <- c("BBBB", "BBBb", "BBbb", "Bbbb", "bbbb")
 fillme <- c()
@@ -99,13 +101,13 @@ following: 4 = homozygous (aaaa), 3 = triplex (Aaaa), 2 = duplex (AAaa),
 Summarizing:
 
 - No matter the selfing rate, excess: (00),(04),(40),(44),(11),(22),(33)
-  (7 total)  
-- Excess with dip: (23), (32) (2 total)  
+  (7 total)\
+- Excess with dip: (23), (32) (2 total)\
 - No matter the selfing rate, deficiency: (01), (10), (14), (41) (4
-  total)  
+  total)\
 - As selfing rate increases there is a shift from deficiency to
   excess: (12) at s = 0.69, (21) at s = 0.69, (13) at s = 0.88, (31) at
-  s = 0.88 (4 total)  
+  s = 0.88 (4 total)\
 - As selfing rate increases there is a shift from excess to
   deficiency: (02) at s = 0.66, (03) at s = 0.86, (20) at s = 0.66, (30)
   at s = 0.86, (24) at s = 0.53, (34) at s = 0.81, (42) at s =
@@ -116,16 +118,17 @@ Simplified:
 - No matter the selfing rate, there is a excess of
   homozygous-homozygous, triplex-triplex, duplex-duplex, simplex-simplex
   and nulliplex-nulliplex. We see a slight deficiency, but mostly excess
-  for duplex-triplex.  
+  for duplex-triplex.\
 - No matter the selfing rate, there is a deficiency of
-  nulliplex-homozygotes and simplex-homozygotes.  
+  nulliplex-homozygotes and simplex-homozygotes.\
 - As selfing rate increases, we see a shift from deficiency to excess
-  for simplex-duplex and simplex-triplex.  
+  for simplex-duplex and simplex-triplex.\
 - As selfing rate increases, we see a shift from excess to deficiency
   for nulliplex-duplex, nulliplex-triplex, duplex-homozygotes, and
   triplex-homozygotes.
 
 ``` r
+
  excessplot <- ggplot(ALL, aes(x = s, y = pme)) +
                geom_link2(aes(colour = after_stat(ifelse(y > 0, 
                                                          "positve", 

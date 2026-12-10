@@ -162,7 +162,7 @@ double TotalTreeLength(const int numseqs, const Tree& intree){
 }
 
 
-//' @title Identity by Decent Probability Calculation
+//' @title Identity by decent probability calculation
 //' @description The five absorbing states of IBD - Representing state
 //' (1) four individuals, 1 descendant each.
 //' (2) 3 individuals, with two descendants, one descendant, and one descendant.
@@ -234,7 +234,7 @@ double setf2(const double s, const double a){
   return((s + (2.0*s*a))/(4.0-(3.0*s)+(2.0*a)));
 }
 
-//' @title Bennett's F Calculation
+//' @title Bennett's F calculation
 //' @description Probability of identity by decent for two gene copies chosen uniformly
 //' at random without replacement from the same individual.
 //' 1/3 of the time the gametes are expected to be from the same gamete.

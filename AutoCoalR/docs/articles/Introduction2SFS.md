@@ -19,6 +19,7 @@ inheritance, mixed mating (outcrossing and selfing), and double
 reduction.
 
 ``` r
+
 outA <- tetraploid_sfs(samplesize = 5, # n = 5
                       numpedigrees =  5,
                       numloci = 10^6, 
@@ -30,6 +31,7 @@ outA <- tetraploid_sfs(samplesize = 5, # n = 5
 ### Plot the SFS
 
 ``` r
+
 ## Step 1: Format to plot
 expectedSFS <- as.data.frame(do.call(cbind, outA$SFSs))
 marginalSFS <- as.data.frame(outA$margSFS)
@@ -81,6 +83,7 @@ plotA
 #### Generate the SFS
 
 ``` r
+
 outB <- tetraploid_sfs(samplesize = 5,
                       numpedigrees =  5, 
                       numloci = 10^6, 
@@ -116,6 +119,7 @@ outF <- tetraploid_sfs(samplesize = 100,
 #### Format the SFS and Plot
 
 ``` r
+
 ## Step 1: Format to plot + Step 2: Plot
 plotB <- plotSFS(outB) + theme(legend.position="none")
 plotC <- plotSFS(outC) + theme(legend.position="none")
@@ -127,6 +131,7 @@ plotF <- plotSFS(outF, nset = 5) + theme(legend.position="none")
 ### Plot All SFS
 
 ``` r
+
 ggpubr::ggarrange(plotA,plotB, plotC, plotD, plotE, plotF, 
                   nrow = 2,ncol = 3, 
                   labels = c("A", "B", "C", "D", "E", "F"))
