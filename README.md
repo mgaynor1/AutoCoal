@@ -51,7 +51,7 @@ and the marginal SFS is across all pedigrees
 - **numpedigrees**: Number of pedigrees to simulate. One conditional SFS will be simulated for each pedigree.      
 - **numloci**:Number of gene genealogies to generate given each pedigree. For each locus, we assume each individual has four alleles.       
 - **max2lines**: Assumed number of 2-line branches at top of tree. In the manuscript, this value is equivalent to 2^r .      
-- **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
+- **s**: Selfing rate or the probability an individual is produced by self fertilization.      
 - **alpha**: Probability of double reduction.      
 - **outfile**: where to store the output.      
 	
@@ -82,7 +82,7 @@ return the mean across all pedigrees for locus A and locus B.
 
 - **numpedigrees**: Number of loci to simulate.       
 - **max2lines**: Assumed number of 2-line branches at top of tree.    
-- **s**: Selfing rate or the probability an individual is produced by self-fertilization.      
+- **s**: Selfing rate or the probability an individual is produced by self fertilization.      
 - **alphaA**: Probability of double reduction at locus A.      
 - **alphaB**: Probability of double reduction at locus B.      
 - **pa**: Population frequency of focal allele a at locus A.   
