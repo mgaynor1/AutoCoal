@@ -14,7 +14,7 @@
   
 
 ## Overview 
-This repository contains code related to Gaynor, Conover, Wakeley (2026). This work aimed to build new models for autotetraploid species with tetrasomic inheritance, allowing for various rates of double reduction and partial-selfing. For all models, we assume constant population size, no selection,
+This repository contains code related to Gaynor, Conover, Wakeley (2026). This work aimed to build new models for autotetraploid species with tetrasomic inheritance, allowing for various rates of double reduction and partial selfing. For all models, we assume constant population size, no selection,
 non-overlapping generations, possible selfing and otherwise random mating.
 
 Code in this repository includes C, Mathematica, C++, R, python, and SLiM.
@@ -34,7 +34,7 @@ gcc Coalescence/tetraploid2loci.c -o Coalescence/tetraploid_2loci
 
 This is compiled C code that can be used to simulate backwards-in-time conditional 
 and marginal site frequency spectrum (SFS) for a population of tetraploids with 
-mixed mating (outcrossing and selfing) and double reduction. 
+partial selfing and double reduction. 
 
 Here we include both recent ancestries conditional of the 
 population pedigree (2-line process) and deep ancestry (4-line process).
