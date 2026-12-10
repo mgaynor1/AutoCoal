@@ -25,7 +25,7 @@ DDs is a list of three items: meanDvectA, meanDvectB, meanDDmat, and svec.
 }
 \description{
 Simulate two unlinked loci backwards-in-time for a
-population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+population of tetraploids with tetrasomic inheritance,  partial-selfing, and double reduction.
 See \code{tetraploid_sfs()} for more information on the simulation.
 Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B for 101 selfing rates.
 }

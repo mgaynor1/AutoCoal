@@ -23,7 +23,7 @@ DDs is a list of three items: meanDvectA, meanDvectB, and meanDDmat.
 }
 \description{
 Simulate two unlinked loci backwards-in-time for a
-population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+population of tetraploids with tetrasomic inheritance, partial-selfing, and double reduction.
 Here, we calculate the frequencies for each IBD state for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 }
 \examples{

@@ -462,7 +462,7 @@ Rcpp::List WriteMeanDDsSeriesABmanys(const int numpedigrees, const int max2lines
 
 //' @title Tetraploid two-locus genotype frequencies
 //' @description Simulate two unlinked loci backwards-in-time for a
-//' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+//' population of tetraploids with tetrasomic inheritance,partial-selfing, and double reduction.
 //' See `tetraploid_sfs()` for more information on the simulation.
 //' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 //'
@@ -514,7 +514,7 @@ Rcpp::List tetraploid_2loci(int numloci,
 
 //' @title Tetraploid two-locus genotype frequencies across 101 selfing rates
 //' @description Simulate two unlinked loci backwards-in-time for a
-//' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+//' population of tetraploids with tetrasomic inheritance,  partial-selfing, and double reduction.
 //' See `tetraploid_sfs()` for more information on the simulation.
 //' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B for 101 selfing rates.
 //'
@@ -699,7 +699,7 @@ Rcpp::List WriteMeanFFsSeriesAB(const int numpedigrees, const int max2lines,
 
 //' @title Tetraploid two-locus IBD frequencies
 //' @description Simulate two unlinked loci backwards-in-time for a
-//' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+//' population of tetraploids with tetrasomic inheritance, partial-selfing, and double reduction.
 //' Here, we calculate the frequencies for each IBD state for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 //'
 //' @param numloci Number of loci to generate.

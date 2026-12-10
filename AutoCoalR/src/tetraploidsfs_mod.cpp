@@ -294,10 +294,10 @@ arma::vec WriteMargSFSs(int samplesize,
 
 
 
-//' @title Tetraploid Coalescence Simulation
+//' @title Tetraploid Site Frequency Spectrum
 //' @description Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
 //' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
-//' Generations are non-overlapping and mixed-mating follows a Wright-Fisher model. Here we include both recent ancestries conditional of the population pedigree (2-line process)
+//' Generations are non-overlapping and partial-selfing follows a Wright-Fisher model. Here we include both recent ancestries conditional of the population pedigree (2-line process)
 //' and deep ancestry (4-line process). Mutation and selection are not included in this model.
 //' The calculated site frequency spectrum is the sum of the branch length (i.e.,
 //' time since the ancestor node) with a number of descendants. Here, the conditional

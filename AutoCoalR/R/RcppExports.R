@@ -35,7 +35,7 @@ BennettF <- function(s, a) {
 
 #' @title Tetraploid two-locus genotype frequencies
 #' @description Simulate two unlinked loci backwards-in-time for a
-#' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+#' population of tetraploids with tetrasomic inheritance,partial-selfing, and double reduction.
 #' See `tetraploid_sfs()` for more information on the simulation.
 #' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 #'
@@ -62,7 +62,7 @@ tetraploid_2loci <- function(numloci, max2lines, s, alphaA, alphaB, pa, pb) {
 
 #' @title Tetraploid two-locus genotype frequencies across 101 selfing rates
 #' @description Simulate two unlinked loci backwards-in-time for a
-#' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+#' population of tetraploids with tetrasomic inheritance,  partial-selfing, and double reduction.
 #' See `tetraploid_sfs()` for more information on the simulation.
 #' Here, we calculate the genotype frequencies for two biallelic loci and return the mean across all pedigrees for locus A and locus B for 101 selfing rates.
 #'
@@ -87,7 +87,7 @@ more_tetraploid_2loci <- function(numloci, max2lines, alphaA, alphaB, pa, pb) {
 
 #' @title Tetraploid two-locus IBD frequencies
 #' @description Simulate two unlinked loci backwards-in-time for a
-#' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+#' population of tetraploids with tetrasomic inheritance, partial-selfing, and double reduction.
 #' Here, we calculate the frequencies for each IBD state for two biallelic loci and return the mean across all pedigrees for locus A and locus B.
 #'
 #' @param numloci Number of loci to generate.
@@ -107,10 +107,10 @@ tetraploid_2ibd <- function(numloci, max2lines, s, alphaA, alphaB) {
     .Call(`_AutoCoalR_tetraploid_2ibd`, numloci, max2lines, s, alphaA, alphaB)
 }
 
-#' @title Tetraploid Coalescence Simulation
+#' @title Tetraploid Site Frequency Spectrum
 #' @description Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a
 #' population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
-#' Generations are non-overlapping and mixed-mating follows a Wright-Fisher model. Here we include both recent ancestries conditional of the population pedigree (2-line process)
+#' Generations are non-overlapping and partial-selfing follows a Wright-Fisher model. Here we include both recent ancestries conditional of the population pedigree (2-line process)
 #' and deep ancestry (4-line process). Mutation and selection are not included in this model.
 #' The calculated site frequency spectrum is the sum of the branch length (i.e.,
 #' time since the ancestor node) with a number of descendants. Here, the conditional
