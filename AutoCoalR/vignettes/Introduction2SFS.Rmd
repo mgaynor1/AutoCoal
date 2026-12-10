@@ -28,7 +28,7 @@ load("../data/out.rds")
 ```
 
 ## Generate the SFS
-Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a population of tetraploids with tetrasomic inheritance, mixed mating (outcrossing and selfing), and double reduction.
+Simulate backwards-in-time conditional and marginal site frequency spectrums (SFS) for a population of tetraploids with tetrasomic inheritance, partial-selfing, and double reduction.
 
 ```{r  message=FALSE, warning=FALSE, include = TRUE, eval=FALSE}
 outA <- tetraploid_sfs(samplesize = 5, # n = 5
