@@ -1,6 +1,6 @@
-# Plot Site Frequency Spectrum
+# Plot site-frequency spectra
 
-Plot Site Frequency Spectrum
+Plot site-frequency spectra
 
 ## Usage
 
@@ -21,7 +21,7 @@ plotSFS(out, nset = NA)
 
 ## Value
 
-Site frequency spectrum (SFS) with the marginal SFS in black and the
+Site-frequency spectra (SFS) with the marginal SFS in black and the
 conditional SFS for each pedigree in multiple colors.
 
 ## Examples

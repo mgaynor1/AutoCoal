@@ -1,4 +1,4 @@
-# Identity by Decent Probability Calculation
+# Identity by decent probability calculation
 
 The five absorbing states of IBD - Representing state (1) four
 individuals, 1 descendant each. (2) 3 individuals, with two descendants,

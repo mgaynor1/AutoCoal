@@ -10,9 +10,9 @@
 
   Learn more about the five probabilities of IBD
 
-- [Introduction2SFS](http://mlgaynor.com/AutoCoal/articles/Introduction2SFS.md):
+- [IntroductionToSFS](http://mlgaynor.com/AutoCoal/articles/IntroductionToSFS.md):
 
-  Learn more about generating and intrepreting site frequency spectrums
+  Learn more about generating and intrepreting site-frequency spectrums
   (SFS).
 
 - [IdentityDisequilibrium](http://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.md):

@@ -15,11 +15,11 @@ new model, however, this package is fully functional.
 
 ## Learn More
 
-- [Time to Most Recent Common
-  Ancestor](http://mlgaynor.com/AutoCoal/articles/TMRCA.md)
+- [Time to most recent common
+  ancestor](http://mlgaynor.com/AutoCoal/articles/TMRCA.md)
 - [Identity by
-  Decent](https://mlgaynor.com/AutoCoal/articles/IdentityByDecent.html)
-- [Site Frequency
-  Spectrums](https://mlgaynor.com/AutoCoal/articles/Introduction2SFS.html)
+  decent](https://mlgaynor.com/AutoCoal/articles/IdentityByDecent.html)
+- [Site-frequency
+  spectra](https://mlgaynor.com/AutoCoal/articles/IntroductionToSFS.html)
 - [Identity
-  Disequilibrium](https://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.html)
+  disequilibrium](https://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.html)

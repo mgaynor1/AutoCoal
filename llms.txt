@@ -15,23 +15,23 @@ new model, however, this package is fully functional.
 
 ## Learn More
 
-- [Time to Most Recent Common
-  Ancestor](http://mlgaynor.com/AutoCoal/articles/TMRCA.md)
+- [Time to most recent common
+  ancestor](http://mlgaynor.com/AutoCoal/articles/TMRCA.md)
 - [Identity by
-  Decent](https://mlgaynor.com/AutoCoal/articles/IdentityByDecent.html)
-- [Site Frequency
-  Spectrums](https://mlgaynor.com/AutoCoal/articles/Introduction2SFS.html)
+  decent](https://mlgaynor.com/AutoCoal/articles/IdentityByDecent.html)
+- [Site-frequency
+  spectra](https://mlgaynor.com/AutoCoal/articles/IntroductionToSFS.html)
 - [Identity
-  Disequilibrium](https://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.html)
+  disequilibrium](https://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.html)
 
 # Package index
 
 ## Simulating autotetraploids
 
-Simulate site frequency spectrums and genotype frequencies.
+Simulate site-frequency spectra and genotype frequencies.
 
 - [`tetraploid_sfs()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_sfs.md)
-  : Tetraploid Coalescence Simulation
+  : Tetraploid site-frequency spectra
 - [`tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/tetraploid_2loci.md)
   : Tetraploid two-locus genotype frequencies
 - [`more_tetraploid_2loci()`](http://mlgaynor.com/AutoCoal/reference/more_tetraploid_2loci.md)
@@ -44,11 +44,11 @@ Simulate site frequency spectrums and genotype frequencies.
 Functions used to understand the simulations or calculate IBD.
 
 - [`IBDprobCalc()`](http://mlgaynor.com/AutoCoal/reference/IBDprobCalc.md)
-  : Identity by Decent Probability Calculation
+  : Identity by decent probability calculation
 - [`BennettF()`](http://mlgaynor.com/AutoCoal/reference/BennettF.md) :
-  Bennett's F Calculation
+  Bennett's F calculation
 - [`plotSFS()`](http://mlgaynor.com/AutoCoal/reference/plotSFS.md) :
-  Plot Site Frequency Spectrum
+  Plot site-frequency spectra
 
 # Articles
 
@@ -62,9 +62,9 @@ Functions used to understand the simulations or calculate IBD.
 
   Learn more about the five probabilities of IBD
 
-- [Introduction2SFS](http://mlgaynor.com/AutoCoal/articles/Introduction2SFS.md):
+- [IntroductionToSFS](http://mlgaynor.com/AutoCoal/articles/IntroductionToSFS.md):
 
-  Learn more about generating and intrepreting site frequency spectrums
+  Learn more about generating and intrepreting site-frequency spectrums
   (SFS).
 
 - [IdentityDisequilibrium](http://mlgaynor.com/AutoCoal/articles/IdentityDisequilibrium.md):

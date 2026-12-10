@@ -1,4 +1,4 @@
-# Bennett's F Calculation
+# Bennett's F calculation
 
 Probability of identity by decent for two gene copies chosen uniformly
 at random without replacement from the same individual. 1/3 of the time
